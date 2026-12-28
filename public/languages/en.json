@@ -1,121 +1,36 @@
 {
-  "meta": {
-    "title": "Tomás Peschiutta | Full-Stack Developer",
-    "description": "Full-Stack Developer. I design and build the whole system: APIs, databases, web and mobile applications."
-  },
-
-  "a11y": {
-    "skip": "Skip to content",
-    "theme": "Toggle theme",
-    "menu": "Open menu",
-    "menuClose": "Close menu",
-    "goTop": "Back to top",
-    "close": "Close",
-    "prev": "Previous",
-    "next": "Next"
-  },
-
-  "nav": {
-    "home": "Home",
-    "about": "About",
-    "stack": "Stack",
-    "projects": "Projects",
-    "education": "Education",
-    "contact": "Contact"
-  },
-
+  "meta": { "title": "Tomás Peschiutta | Full-Stack Developer", "description": "Full-stack developer. I build complete systems: database, API, web and apps published on Google Play and the App Store." },
+  "a11y": { "skip": "Skip to content", "theme": "Change theme", "close": "Close", "prev": "Previous", "next": "Next" },
+  "nav": { "projects": "projects", "experience": "experience", "stack": "stack", "about": "about", "contact": "contact" },
   "hero": {
-    "available": "Available for new projects",
-    "greeting": "Hi, I'm",
-    "roles": [
-      "Full-Stack Developer",
-      "Backend, APIs and databases",
-      "Web and mobile applications",
-      "From the data model to the interface"
-    ],
-    "lead": "I design and build the whole system: the data model, the API that exposes it, and the interface — web, mobile or desktop — the end user actually works with.",
-    "ctaProjects": "View projects",
-    "ctaCv": "Download CV",
-    "statApps": "apps in production",
-    "statYears": "years coding",
-    "statPlatforms": "platforms: web, mobile and desktop"
+    "role": "Full-stack developer",
+    "lead": "I build complete systems: the database, the API, the website and the app that ends up on people's phones.",
+    "ctaProjects": "See projects", "ctaCv": "Download résumé"
   },
-
+  "facts": { "apps": "apps published in stores", "years": "years developing", "modules": "modules in the Fantini system" },
+  "term": {
+    "label": "Type a command",
+    "whoami": "Tomás Peschiutta, Jesús María, Argentina.\nI build the Fantini Ladrillos system\nand my own products.",
+    "opening": "opening…", "cv": "downloading résumé…", "which": "Which one? Pick:",
+    "unknown": "not found. Try help", "sudo": "nice try.",
+    "help": { "whoami": "who I am", "ls": "list projects", "open": "open a project: open cuentik", "stack": "what I work with", "cv": "download my résumé", "contact": "how to reach me", "lang": "cambiar a español", "theme": "light or dark", "clear": "clear the screen" }
+  },
+  "projects": { "title": "Projects", "desc": "My own products and systems for companies, all of them running.", "more": "Also up and running", "view": "See details" },
+  "diagram": { "alt": "Modules connected to a central portal, which uses PostgreSQL and integrates with WhatsApp and the previous ERP", "portal": "Single portal", "erp": "Legacy ERP", "modules": ["HR", "Sales", "Purchasing", "Production", "Finance", "Collections", "Tool room", "Reporting"] },
+  "experience": { "title": "Experience", "education": "Education" },
+  "stack": { "title": "Stack", "desc": "What I work with, from the database to the app store." },
   "about": {
-    "label": "01 — Profile",
     "title": "About me",
-    "p1": "I'm a Higher Technician in Programming and a full-stack developer. I work across a product's full cycle: I map the real business process, model the database, build the API and develop the interface the client uses.",
-    "p2": "Most of what I've built is in production solving concrete processes: purchase approval workflows, livestock traceability and order taking integrated with an ERP. I care about software that works offline, syncs reliably and doesn't get in the way of the people using it.",
-    "point1": "Integration with existing management systems over REST APIs",
-    "point2": "Offline-first architecture with cloud synchronization",
-    "point3": "Authentication and role-based access control",
-    "point4": "A single codebase for web, mobile and desktop",
-    "s1Title": "Backend & data",
-    "s1Text": "Relational modeling, SQL queries, REST APIs, authentication and server-side business rules.",
-    "s2Title": "Web",
-    "s2Text": "Responsive and accessible interfaces, API consumption, dashboards and admin panels.",
-    "s3Title": "Mobile & desktop",
-    "s3Text": "Cross-platform applications with local storage, offline usage and deferred synchronization."
+    "p1": "I hold a higher technician degree in programming and have been building software since 2017. I started out maintaining a management system; today I take care of the whole product: understanding how people work, modeling the data, writing the code and keeping it running.",
+    "p2": "Most of what I build is used in places that are not kind to software: a cattle pen with no signal, a rep on the road, a plant that cannot stop. So I make sure it works offline, never loses data and makes sense at first glance.",
+    "p3": "I live in Jesús María, Córdoba, Argentina. Besides my job at Fantini Ladrillos, I develop and maintain my own apps."
   },
-
-  "stack": {
-    "label": "02 — Technologies",
-    "title": "Stack",
-    "desc": "Tools I work with regularly, grouped by layer."
-  },
-
-  "projects": {
-    "label": "03 — Work",
-    "title": "Projects",
-    "desc": "Systems I built end to end. Open each one to see the screens and the technical decisions behind them.",
-    "view": "View details",
-    "empty": "No projects in this category yet.",
-    "screens": "screens",
-    "filters": {
-      "all": "All",
-      "web": "Web",
-      "mobile": "Mobile",
-      "backend": "Backend",
-      "data": "Data",
-      "desktop": "Desktop"
-    }
-  },
-
-  "modal": {
-    "screen": "Screen",
-    "highlights": "Technical points",
-    "stack": "Stack",
-    "role": "My role",
-    "counter": "of"
-  },
-
-  "education": {
-    "label": "04 — Background",
-    "title": "Education",
-    "work": "Experience",
-    "study": "Education"
-  },
-
   "contact": {
-    "label": "05 — Get in touch",
-    "title": "Contact",
-    "desc": "Got a project or an open role? Drop me a line and I'll get back to you shortly.",
-    "email": "Email",
-    "fName": "Name",
-    "fEmail": "Email",
-    "fSubject": "Subject",
-    "fMessage": "Message",
-    "send": "Send message",
-    "sending": "Sending…",
-    "sent": "Done! Your message was sent. I'll get back to you shortly.",
-    "mailFallback": "Your email client just opened with the message ready to send. If nothing happened, write to me at tomipeschiutta@gmail.com.",
-    "error": "Couldn't send it. Try again or email me at tomipeschiutta@gmail.com.",
-    "errRequired": "This field is required.",
-    "errEmail": "Enter a valid email address.",
-    "errShort": "Tell me a bit more (10 characters minimum)."
-  },
-
-  "footer": {
-    "built": "Built with HTML, CSS and JavaScript"
+    "title": "Contact", "desc": "Have a project or an open position? Write to me.",
+    "fName": "Name", "fEmail": "Email", "fSubject": "Subject", "fMessage": "Message",
+    "send": "Write the email", "sending": "Sending…", "sent": "Message sent. I'll get back to you soon.",
+    "mailFallback": "Your email program opened with the message ready. If nothing happened, write to tomipeschiutta@gmail.com.",
+    "error": "Could not send. Write to tomipeschiutta@gmail.com.",
+    "errRequired": "Fill in this field.", "errEmail": "Check the email: something is missing.", "errShort": "Tell me a bit more (at least 10 characters)."
   }
 }

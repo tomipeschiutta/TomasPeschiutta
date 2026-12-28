@@ -1,302 +1,225 @@
 {
-  "_comment": "Cada proyecto se renderiza solo. Para agregar uno nuevo copiá un bloque completo y cambiá los datos. Poné \"draft\": true para que NO aparezca en el sitio (borrador). Los tags válidos están en 'filters' de languages/es.json y en.json: web, mobile, backend, data, desktop.",
-
+  "_comment": "Cada proyecto se renderiza solo, en este orden. featured:true = bloque grande. draft:true = no aparece en el sitio ni en el CV. 'cv' es la versión corta para el PDF (se regenera con: node cv/generar.mjs).",
   "projects": [
     {
-      "id": "solicitudes",
-      "draft": false,
-      "year": "2024",
-      "tags": ["web", "mobile", "backend"],
-      "cover": "./assets/images/cap-solicitudes.png",
-      "title": { "es": "Gestión de Solicitudes de Compra", "en": "Purchase Request Management" },
-      "context": { "es": "Sistema interno · Multiplataforma", "en": "Internal system · Cross-platform" },
+      "id": "argencore",
+      "featured": true,
+      "year": "2026",
+      "accent": "green",
+      "title": "ArgenCore",
+      "context": { "es": "Producto propio · Gestión ganadera", "en": "Own product · Livestock management" },
       "summary": {
-        "es": "Circuito completo de compras: el usuario carga la solicitud, el aprobador la autoriza o rechaza y el área de compras genera el presupuesto. El rol de cada persona se resuelve contra Firebase al iniciar sesión y define qué pantallas ve.",
-        "en": "End-to-end purchasing flow: users submit requests, approvers authorize or reject them, and the purchasing team builds the quote. Each person's role is resolved against Firebase at login and determines which screens they see."
+        "es": "Plataforma para que un productor lleve su campo desde la manga: pesajes, sanidad, pariciones, compras y feedlot. La app funciona sin señal y sincroniza sola; la web suma reportes, importación de planillas y administración del equipo.",
+        "en": "A platform for ranchers to run their operation from the cattle chute: weighing, health, calving, purchases and feedlot. The app works with no signal and syncs on its own; the web adds reports, spreadsheet import and team administration."
       },
-      "role": {
-        "es": "Diseño de datos, backend y aplicación completa",
-        "en": "Data design, backend and full application"
-      },
-      "stack": ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "OAuth 2.0", "PDF"],
       "highlights": {
         "es": [
-          "Autenticación con OAuth: el rol del usuario se lee de Firebase y habilita las vistas de solicitante, aprobador o compras.",
-          "Máquina de estados de la solicitud (pendiente → aprobada/rechazada → presupuestada) con notificaciones en cada transición.",
-          "Generación de comprobantes en PDF a partir de los ítems aprobados, listos para compartir.",
-          "Una sola base de código desplegada como web y como app móvil."
+          "Los movimientos son un registro inmutable: nada se edita, se corrige con un evento nuevo. El estado de cada animal se calcula a partir de su historia.",
+          "Cola de carga sin conexión: lo anotado en el campo queda en el teléfono y sube cuando vuelve la señal, sin perder ni duplicar registros.",
+          "Multiempresa, con cada campo aislado del resto. El recorte por rol se hace en el servidor: un vaquero sólo descarga su tropa.",
+          "La lógica de negocio vive en un paquete TypeScript sin dependencias que comparten la web y la app.",
+          "Cien archivos de pruebas automáticas entre dominio, base de datos y API."
         ],
         "en": [
-          "OAuth authentication: the user role is read from Firebase and unlocks the requester, approver or purchasing views.",
-          "Request state machine (pending → approved/rejected → quoted) with notifications on every transition.",
-          "PDF document generation from the approved line items, ready to share.",
-          "A single codebase deployed as both a web and a mobile app."
+          "Movements are an immutable ledger: nothing gets edited, it is corrected with a new event. Each animal's state is computed from its history.",
+          "Offline queue: what is recorded in the field stays on the phone and uploads when signal returns, with no lost or duplicated records.",
+          "Multi-tenant, with every ranch isolated. Role scoping happens on the server: a ranch hand only downloads their own herd.",
+          "Business logic lives in a dependency-free TypeScript package shared by web and app.",
+          "One hundred automated test files across domain, database and API."
         ]
       },
-      "links": [],
-      "gallery": [
-        {
-          "src": "./assets/images/comp1.jpg",
-          "title": { "es": "Carga de solicitudes", "en": "Request submission" },
-          "desc": {
-            "es": "El solicitante carga los ítems que necesita y el plazo de compra. El formulario valida los datos antes de enviarlos a Firestore.",
-            "en": "The requester enters the items needed and the purchase timeframe. The form validates the data before writing it to Firestore."
-          }
-        },
-        {
-          "src": "./assets/images/comp2.jpg",
-          "title": { "es": "Módulo de compras", "en": "Purchasing module" },
-          "desc": {
-            "es": "Sobre las solicitudes aprobadas se arma el presupuesto, se exporta a PDF y se notifica automáticamente al solicitante.",
-            "en": "Quotes are built on top of approved requests, exported to PDF and the requester is notified automatically."
-          }
-        },
-        {
-          "src": "./assets/images/comp3.jpg",
-          "title": { "es": "Bandeja del aprobador", "en": "Approver inbox" },
-          "desc": {
-            "es": "Vista filtrada por estado (todos, pendientes, cerrados). Aprobar o rechazar actualiza el estado y dispara la notificación a compras.",
-            "en": "View filtered by status (all, pending, closed). Approving or rejecting updates the state and triggers a notification to purchasing."
-          }
-        },
-        {
-          "src": "./assets/images/comp4.jpg",
-          "title": { "es": "Detalle del comprobante", "en": "Document detail" },
-          "desc": {
-            "es": "Desglose de los ítems aprobados con cantidades, importes y trazabilidad de quién autorizó cada uno.",
-            "en": "Breakdown of approved items with quantities, amounts and traceability of who authorized each one."
-          }
-        }
-      ]
-    },
-
-    {
-      "id": "ganaderia",
-      "draft": false,
-      "year": "2024",
-      "tags": ["mobile", "web", "data"],
-      "cover": "./assets/images/cap-ganaderia.png",
-      "title": { "es": "Trazabilidad Ganadera", "en": "Livestock Traceability" },
-      "context": { "es": "Aplicación offline-first · Campo", "en": "Offline-first application · Field work" },
-      "summary": {
-        "es": "Seguimiento del animal a lo largo de todo su ciclo: cría, recría y feedlot. Pensada para trabajar en el campo sin señal, guarda todo en SQLite local y sincroniza contra Firebase cuando hay conexión.",
-        "en": "Animal tracking across its full cycle: breeding, rearing and feedlot. Built for fieldwork without signal, it stores everything in local SQLite and syncs to Firebase once a connection is available."
+      "cv": {
+        "es": "Plataforma multiempresa de gestión ganadera, web y móvil. App offline-first con sincronización y registro de eventos inmutable. Publicada en Google Play y App Store.",
+        "en": "Multi-tenant livestock management platform, web and mobile. Offline-first app with sync and an immutable event ledger. Published on Google Play and the App Store."
       },
-      "role": {
-        "es": "Modelo de datos, sincronización y aplicación completa",
-        "en": "Data model, synchronization and full application"
-      },
-      "stack": ["Flutter", "Dart", "SQLite", "Firebase", "Cloud Firestore", "Excel export"],
-      "highlights": {
-        "es": [
-          "Arquitectura offline-first: la base local SQLite es la fuente de verdad en el campo y la nube se actualiza a demanda.",
-          "Sincronización manual controlada por el usuario, para no consumir datos cuando la señal es mala o cara.",
-          "Módulos separados por etapa productiva (cría, recría, feedlot) con acceso según el rol del usuario.",
-          "Exportación del padrón de animales a Excel y estadísticas agregadas sobre el total de hacienda."
-        ],
-        "en": [
-          "Offline-first architecture: the local SQLite database is the source of truth in the field, and the cloud is updated on demand.",
-          "User-triggered sync, to avoid burning mobile data when the signal is poor or expensive.",
-          "Modules split by production stage (breeding, rearing, feedlot) with role-based access.",
-          "Excel export of the animal registry plus aggregate statistics over the whole herd."
-        ]
-      },
-      "links": [],
-      "gallery": [
-        {
-          "src": "./assets/images/gan1.jpg",
-          "title": { "es": "Pantalla principal", "en": "Home screen" },
-          "desc": {
-            "es": "Acceso a los tres módulos productivos —cría, recría y feedlot—. El rol del usuario determina cuáles quedan habilitados.",
-            "en": "Access to the three production modules — breeding, rearing and feedlot. The user role determines which ones are enabled."
-          }
-        },
-        {
-          "src": "./assets/images/gan2.jpg",
-          "title": { "es": "Módulo de cría", "en": "Breeding module" },
-          "desc": {
-            "es": "Totalizador de animales cargados localmente y botón de sincronización explícito contra Firebase.",
-            "en": "Counter of locally stored animals plus an explicit sync button against Firebase."
-          }
-        },
-        {
-          "src": "./assets/images/gan3.jpg",
-          "title": { "es": "Padrón de animales", "en": "Animal registry" },
-          "desc": {
-            "es": "Listado consultable de la hacienda cargada, con exportación a Excel y acceso al detalle de cada animal.",
-            "en": "Searchable listing of the registered herd, with Excel export and access to each animal's detail."
-          }
-        },
-        {
-          "src": "./assets/images/gan4.jpg",
-          "title": { "es": "Ficha del animal", "en": "Animal record" },
-          "desc": {
-            "es": "Historia completa del animal: datos de identificación y todos los movimientos y eventos sanitarios registrados.",
-            "en": "Full history of the animal: identification data plus every recorded movement and health event."
-          }
-        },
-        {
-          "src": "./assets/images/gan5.jpg",
-          "title": { "es": "Estadísticas", "en": "Statistics" },
-          "desc": {
-            "es": "Indicadores agregados calculados sobre la base local: composición del rodeo y evolución del stock.",
-            "en": "Aggregate indicators computed over the local database: herd composition and stock evolution."
-          }
-        }
-      ]
-    },
-
-    {
-      "id": "linx-pedidos",
-      "draft": false,
-      "year": "2025",
-      "tags": ["mobile", "web", "backend"],
-      "cover": "./assets/images/cap-linx.png",
-      "title": { "es": "LinxApp — Pedidos", "en": "LinxApp — Orders" },
-      "context": { "es": "Fuerza de ventas · Integrada a ERP", "en": "Sales force · ERP integrated" },
-      "summary": {
-        "es": "App de toma de pedidos para vendedores en la calle. Los pedidos se guardan en Firebase y bajan al sistema de gestión a través de una API REST, sin carga manual intermedia.",
-        "en": "Order-taking app for field sales reps. Orders are stored in Firebase and pushed into the ERP through a REST API, with no manual re-entry in between."
-      },
-      "role": {
-        "es": "Integración con el ERP y aplicación completa",
-        "en": "ERP integration and full application"
-      },
-      "stack": ["Flutter", "Dart", "Firebase", "API REST", "JSON", "PDF"],
-      "highlights": {
-        "es": [
-          "Integración bidireccional con el sistema de gestión vía API REST: artículos, stock y precios bajan; los pedidos suben.",
-          "Consulta de cuenta corriente y movimientos del cliente directamente desde la app del vendedor.",
-          "Menú principal configurable, para habilitar módulos distintos según el cliente sin recompilar.",
-          "Exportación del pedido a PDF para compartirlo con el cliente en el momento."
-        ],
-        "en": [
-          "Two-way ERP integration over a REST API: items, stock and prices come down; orders go up.",
-          "Customer account balance and transaction history available straight from the rep's app.",
-          "Configurable main menu, so different clients get different modules without a rebuild.",
-          "Order export to PDF to share with the customer on the spot."
-        ]
-      },
-      "links": [],
-      "gallery": [
-        {
-          "src": "./assets/images/lin1.jpg",
-          "title": { "es": "Carga de pedidos", "en": "Order entry" },
-          "desc": {
-            "es": "El vendedor arma el pedido en el momento. Queda en Firebase y luego se descarga al sistema de gestión.",
-            "en": "The rep builds the order on the spot. It lands in Firebase and is later pulled into the ERP."
-          }
-        },
-        {
-          "src": "./assets/images/lin2.jpg",
-          "title": { "es": "Catálogo de artículos", "en": "Item catalog" },
-          "desc": {
-            "es": "Listado con descripción, stock disponible y precio, sincronizado desde el ERP mediante la API.",
-            "en": "Listing with description, available stock and price, synced from the ERP through the API."
-          }
-        },
-        {
-          "src": "./assets/images/lin3.jpg",
-          "title": { "es": "Clientes", "en": "Customers" },
-          "desc": {
-            "es": "Cartera del vendedor con los datos de cada cliente y acceso directo a su cuenta corriente.",
-            "en": "The rep's customer portfolio with each client's data and direct access to their account balance."
-          }
-        },
-        {
-          "src": "./assets/images/lin4.jpg",
-          "title": { "es": "Ficha del cliente", "en": "Customer record" },
-          "desc": {
-            "es": "Detalle del cliente con el historial de movimientos y comprobantes asociados.",
-            "en": "Customer detail with transaction history and related documents."
-          }
-        },
-        {
-          "src": "./assets/images/lin5.jpg",
-          "title": { "es": "Detalle del comprobante", "en": "Document detail" },
-          "desc": {
-            "es": "Pedido cerrado, con exportación a PDF para enviárselo al cliente desde el celular.",
-            "en": "Closed order, with PDF export to send to the customer straight from the phone."
-          }
-        },
-        {
-          "src": "./assets/images/lin6.jpg",
-          "title": { "es": "Menú configurable", "en": "Configurable menu" },
-          "desc": {
-            "es": "Los accesos a módulos y procesos se definen por configuración, sin tocar el código de la app.",
-            "en": "Module and process shortcuts are defined by configuration, without touching the app code."
-          }
-        }
-      ]
-    },
-
-    {
-      "id": "plantilla-backend",
-      "draft": true,
-      "year": "2025",
-      "tags": ["backend", "data"],
-      "cover": "./assets/images/cap-encriptador.png",
-      "title": { "es": "TÍTULO DEL PROYECTO", "en": "PROJECT TITLE" },
-      "context": { "es": "Tipo de proyecto · Contexto", "en": "Project type · Context" },
-      "summary": {
-        "es": "Dos o tres frases sobre QUÉ problema resuelve y para QUIÉN. Evitá describir la tecnología acá: eso va en el stack y en los puntos técnicos.",
-        "en": "Two or three sentences about WHAT problem it solves and for WHOM. Don't describe the technology here: that goes in the stack and technical points."
-      },
-      "role": { "es": "Tu rol en el proyecto", "en": "Your role in the project" },
-      "stack": ["Python", "FastAPI", "PostgreSQL", "Docker"],
-      "highlights": {
-        "es": [
-          "Decisión técnica interesante que tomaste y por qué.",
-          "Algo que hayas optimizado, medido o automatizado.",
-          "Una integración o un problema difícil que resolviste."
-        ],
-        "en": [
-          "An interesting technical decision you made and why.",
-          "Something you optimized, measured or automated.",
-          "An integration or hard problem you solved."
-        ]
-      },
+      "stack": ["TypeScript", "Next.js", "React Native", "Expo", "PostgreSQL", "Drizzle", "Vitest"],
       "links": [
-        { "url": "https://github.com/tomipeschiutta", "type": "repo", "label": { "es": "Código", "en": "Source" } },
-        { "url": "https://ejemplo.com", "type": "demo", "label": { "es": "Ver demo", "en": "Live demo" } }
+        { "url": "https://www.argencore.com.ar", "label": { "es": "Sitio web", "en": "Website" } },
+        { "url": "https://play.google.com/store/apps/details?id=ar.com.argencore.app", "label": "Google Play" },
+        { "url": "https://apps.apple.com/ar/app/argencore/id6797955367", "label": "App Store" }
       ],
       "gallery": [
-        {
-          "src": "./assets/images/cap-encriptador.png",
-          "title": { "es": "Nombre de la pantalla", "en": "Screen name" },
-          "desc": {
-            "es": "Qué se ve acá y qué hace el usuario en esta pantalla.",
-            "en": "What is shown here and what the user does on this screen."
-          }
-        }
+        { "src": "./assets/img/argencore-inicio.webp", "title": { "es": "Inicio del campo", "en": "Ranch home" }, "desc": { "es": "Stock por categoría y los tipos de carga más usados, a un toque.", "en": "Stock by category and the most used entry types, one tap away." } },
+        { "src": "./assets/img/argencore-manga.webp", "title": { "es": "Pesaje en la manga", "en": "Weighing at the chute" }, "desc": { "es": "Teclado grande para pesar animal por animal sin sacarse los guantes.", "en": "A large keypad to weigh animal after animal with gloves on." } },
+        { "src": "./assets/img/argencore-modulos.webp", "title": { "es": "Módulos", "en": "Modules" }, "desc": { "es": "Cría y feedlot separados, cada uno con sus números.", "en": "Breeding and feedlot kept apart, each with its own numbers." } },
+        { "src": "./assets/img/argencore-ficha.webp", "title": { "es": "Ficha del animal", "en": "Animal record" }, "desc": { "es": "Toda la historia: pesos, sanidad, movimientos y crías.", "en": "The full history: weights, health, movements and offspring." } },
+        { "src": "./assets/img/argencore-corral.webp", "title": { "es": "Corral de feedlot", "en": "Feedlot pen" }, "desc": { "es": "Curva de peso con la proyección de la fecha de salida.", "en": "Weight curve with a projected exit date." } }
       ]
     },
-
     {
-      "id": "plantilla-web",
-      "draft": true,
-      "year": "2025",
-      "tags": ["web"],
-      "cover": "./assets/images/cap1.jpg",
-      "title": { "es": "OTRO PROYECTO", "en": "ANOTHER PROJECT" },
-      "context": { "es": "Tipo de proyecto · Contexto", "en": "Project type · Context" },
+      "id": "fantini",
+      "featured": true,
+      "year": { "es": "2025 — hoy", "en": "2025 — now" },
+      "accent": "coral",
+      "visual": "diagram",
+      "title": { "es": "Sistema Fantini", "en": "Fantini System" },
+      "context": { "es": "Fantini Ladrillos · ERP interno", "en": "Fantini Ladrillos · In-house ERP" },
       "summary": {
-        "es": "Copiá este bloque completo cada vez que quieras sumar un proyecto y cambiá el \"id\" por uno único.",
-        "en": "Copy this whole block whenever you want to add a project and change the \"id\" to a unique one."
+        "es": "El sistema con el que trabaja una fábrica de ladrillos: más de 20 módulos web —recursos humanos, comercial, compras, producción, finanzas, reportes— que comparten usuarios, permisos y una misma base de datos. Lo desarrollo en equipo dentro de la empresa.",
+        "en": "The system a brick factory runs on: more than 20 web modules — HR, sales, purchasing, production, finance, reporting — sharing users, permissions and a single database. I build it as part of the in-house team."
       },
-      "role": { "es": "Tu rol en el proyecto", "en": "Your role in the project" },
-      "stack": ["JavaScript", "Node.js", "MySQL"],
       "highlights": {
-        "es": ["Punto técnico 1.", "Punto técnico 2."],
-        "en": ["Technical point 1.", "Technical point 2."]
+        "es": [
+          "Portal central a mi cargo: un solo ingreso para todos los módulos, permisos por usuario, verificación en dos pasos y auditoría de cambios.",
+          "Módulo comercial: presupuestos, listas de precios por zona, planificación y seguimiento de clientes, usable desde el celular.",
+          "Sincronización con el sistema de gestión anterior, para migrar por etapas sin frenar la operación.",
+          "Avisos y atención por WhatsApp, y análisis de currículums con IA (API de Claude) en recursos humanos.",
+          "Cada cambio pasa por integración continua y se despliega solo a un servidor propio."
+        ],
+        "en": [
+          "Central portal under my charge: one sign-in for every module, per-user permissions, two-step verification and change auditing.",
+          "Sales module: quotes, price lists by zone, planning and customer follow-up, usable from a phone.",
+          "Sync with the previous management system, to migrate in stages without stopping operations.",
+          "WhatsApp notifications and support, plus AI résumé analysis (Claude API) for HR.",
+          "Every change goes through continuous integration and deploys itself to a private server."
+        ]
       },
+      "cv": {
+        "es": "ERP interno de más de 20 módulos sobre una base PostgreSQL compartida, con ingreso único, permisos y auditoría.",
+        "en": "In-house ERP of 20+ modules on a shared PostgreSQL database, with single sign-on, permissions and auditing."
+      },
+      "stack": ["Node.js", "Express", "React", "Vite", "PostgreSQL", "Flutter", "GitHub Actions", "Nginx"],
       "links": [],
+      "gallery": []
+    },
+    {
+      "id": "cuentik",
+      "featured": true,
+      "year": "2026",
+      "accent": "blue",
+      "title": "Cuentik",
+      "context": { "es": "Producto propio · Finanzas personales", "en": "Own product · Personal finance" },
+      "summary": {
+        "es": "App para saber en qué se va la plata: gastos en pesos y dólares, cuotas de la tarjeta, fijos, presupuestos y gastos compartidos con la pareja o amigos. Pensada para cómo se paga en Argentina.",
+        "en": "An app to know where your money goes: spending in pesos and dollars, card installments, fixed bills, budgets and expenses shared with a partner or friends. Designed around how people pay in Argentina."
+      },
+      "highlights": {
+        "es": [
+          "Conexión con Mercado Pago (OAuth, sólo lectura): los pagos y cobros se cargan solos, con categoría y cuotas.",
+          "Lee el resumen de la tarjeta en PDF y reconoce cierre, vencimiento y cada compra con su cuota.",
+          "Funciona sin conexión con base local y sincroniza al volver la señal.",
+          "Vencimientos que contemplan fines de semana y feriados nacionales.",
+          "Panel de administración propio que muestra el uso sin exponer los movimientos de nadie."
+        ],
+        "en": [
+          "Mercado Pago connection (OAuth, read-only): payments and income are recorded automatically, with category and installments.",
+          "Reads the credit card statement PDF and recognizes closing date, due date and every purchase with its installment.",
+          "Works offline with a local database and syncs when signal returns.",
+          "Due dates that account for weekends and national holidays.",
+          "In-house admin panel that shows usage without exposing anyone's transactions."
+        ]
+      },
+      "cv": {
+        "es": "App de finanzas personales y gastos compartidos, móvil y web. Integración con Mercado Pago, lectura de resúmenes en PDF y uso sin conexión. Publicada en App Store.",
+        "en": "Personal finance and shared expenses app, mobile and web. Mercado Pago integration, PDF statement parsing and offline use. Published on the App Store."
+      },
+      "stack": ["TypeScript", "React Native", "Expo", "Next.js", "PostgreSQL", "SQLite", "Sentry"],
+      "links": [
+        { "url": "https://www.cuentik.com.ar", "label": { "es": "Sitio web", "en": "Website" } },
+        { "url": "https://apps.apple.com/ar/app/cuentik/id6827672223", "label": "App Store" }
+      ],
       "gallery": [
-        {
-          "src": "./assets/images/cap1.jpg",
-          "title": { "es": "Nombre de la pantalla", "en": "Screen name" },
-          "desc": { "es": "Descripción de la pantalla.", "en": "Screen description." }
-        }
+        { "src": "./assets/img/cuentik-inicio.webp", "title": { "es": "Inicio", "en": "Home" }, "desc": { "es": "Saldo, ingresos y gastos del mes y el dólar del día.", "en": "Balance, monthly income and spending, and today's dollar rates." } },
+        { "src": "./assets/img/cuentik-estadisticas.webp", "title": { "es": "Estadísticas", "en": "Statistics" }, "desc": { "es": "En qué se fue la plata y cómo viene contra el mes anterior.", "en": "Where the money went and how it compares with last month." } },
+        { "src": "./assets/img/cuentik-cargar.webp", "title": { "es": "Cargar un gasto", "en": "Add an expense" }, "desc": { "es": "Importe, categoría y medio de pago en una sola pantalla.", "en": "Amount, category and payment method on a single screen." } },
+        { "src": "./assets/img/cuentik-grupo.webp", "title": { "es": "Gastos compartidos", "en": "Shared expenses" }, "desc": { "es": "Quién pagó, quién debe y cuánto.", "en": "Who paid, who owes and how much." } },
+        { "src": "./assets/img/cuentik-fijos.webp", "title": { "es": "Fijos", "en": "Fixed bills" }, "desc": { "es": "Alquiler, sueldo y servicios que se cargan solos cada mes.", "en": "Rent, salary and services recorded automatically every month." } }
+      ]
+    },
+    {
+      "id": "tupedido",
+      "year": "2026",
+      "title": "TuPedido",
+      "icon": "./assets/img/tupedido-icono.webp",
+      "context": { "es": "Producto propio · Ventas en ruta", "en": "Own product · Field sales" },
+      "summary": {
+        "es": "Gestión de pedidos para equipos de vendedores: clientes, listas de precios, armado de camiones por pallets y seguimiento del encargado en tiempo real.",
+        "en": "Order management for sales teams: customers, price lists, truck loading by pallet and real-time tracking for the supervisor."
+      },
+      "highlights": {
+        "es": ["Roles de encargado y vendedor, con cada vendedor limitado a sus clientes.", "PDF y Excel del pedido generados en el teléfono y listos para compartir por WhatsApp.", "El mismo código corre como app y como panel web de escritorio."],
+        "en": ["Supervisor and rep roles, with each rep limited to their own customers.", "Order PDF and Excel generated on the phone, ready to share over WhatsApp.", "The same code runs as an app and as a desktop web panel."]
+      },
+      "cv": {
+        "es": "Gestión de pedidos, vendedores y armado de camiones, con panel web para encargados.",
+        "en": "Order, sales rep and truck loading management, with a web panel for supervisors."
+      },
+      "stack": ["Flutter", "Firebase", "Cloud Functions", "Firestore"],
+      "links": [{ "url": "https://tupedidoap.web.app", "label": { "es": "Abrir la web", "en": "Open web app" } }],
+      "gallery": []
+    },
+    {
+      "id": "linxapp",
+      "year": "2025",
+      "title": "LinxApp",
+      "context": { "es": "Linx Informática · Toma de pedidos", "en": "Linx Informática · Order taking" },
+      "summary": {
+        "es": "App para vendedores en la calle, integrada al sistema de gestión de la empresa: bajan artículos, stock y precios; suben los pedidos, sin carga manual en el medio.",
+        "en": "App for reps on the road, integrated with the company's management system: items, stock and prices come down; orders go up, with no manual entry in between."
+      },
+      "highlights": {
+        "es": ["Integración en los dos sentidos con el sistema de gestión mediante una API REST.", "Consulta de cuenta corriente y movimientos del cliente desde el teléfono.", "Menú configurable por cliente, sin recompilar la app."],
+        "en": ["Two-way integration with the management system through a REST API.", "Customer balance and transactions available from the phone.", "Menu configurable per client, without rebuilding the app."]
+      },
+      "cv": {
+        "es": "Toma de pedidos integrada al sistema de gestión vía API REST. Publicada en Google Play.",
+        "en": "Order taking integrated with the management system via REST API. Published on Google Play."
+      },
+      "stack": ["Flutter", "Firebase", "Express", "API REST"],
+      "links": [{ "url": "https://play.google.com/store/apps/details?id=com.gestion.linxapp", "label": "Google Play" }],
+      "gallery": [
+        { "src": "./assets/img/linx-articulos.webp", "title": { "es": "Artículos", "en": "Items" }, "desc": { "es": "Stock y precio sincronizados con el sistema de gestión.", "en": "Stock and price synced with the management system." } },
+        { "src": "./assets/img/linx-pedido.webp", "title": { "es": "Detalle del pedido", "en": "Order detail" }, "desc": { "es": "Pedido cerrado, listo para exportar a PDF.", "en": "Closed order, ready to export as PDF." } }
+      ]
+    },
+    {
+      "id": "ganaderia",
+      "year": "2024",
+      "title": { "es": "LMR Ganadería", "en": "LMR Livestock" },
+      "context": { "es": "Grupo LMR · Trazabilidad", "en": "Grupo LMR · Traceability" },
+      "summary": {
+        "es": "Seguimiento de cada animal por cría, recría y feedlot. Guarda todo en el teléfono y sincroniza cuando el usuario lo decide. Fue el antecedente de ArgenCore.",
+        "en": "Tracks each animal through breeding, rearing and feedlot. Everything is stored on the phone and syncs when the user chooses. It was the forerunner of ArgenCore."
+      },
+      "highlights": {
+        "es": ["Base SQLite local como fuente de verdad en el campo.", "Módulos por etapa productiva según el rol.", "Exportación a Excel y estadísticas del rodeo."],
+        "en": ["Local SQLite database as the source of truth in the field.", "Modules per production stage according to role.", "Excel export and herd statistics."]
+      },
+      "cv": {
+        "es": "Trazabilidad ganadera con base local y sincronización. Publicada en Google Play.",
+        "en": "Livestock traceability with local storage and sync. Published on Google Play."
+      },
+      "stack": ["Flutter", "SQLite", "Firebase", "Excel"],
+      "links": [{ "url": "https://play.google.com/store/apps/details?id=com.grupolmr.ganaderia", "label": "Google Play" }],
+      "gallery": [
+        { "src": "./assets/img/ganaderia-cria.webp", "title": { "es": "Módulo de cría", "en": "Breeding module" }, "desc": { "es": "Total de animales y accesos a nacimientos, sanidad y movimientos.", "en": "Animal total and shortcuts to births, health and movements." } },
+        { "src": "./assets/img/ganaderia-modulos.webp", "title": { "es": "Módulos", "en": "Modules" }, "desc": { "es": "Cría, recría y feedlot, habilitados según el rol.", "en": "Breeding, rearing and feedlot, enabled by role." } },
+        { "src": "./assets/img/ganaderia-padron.webp", "title": { "es": "Padrón", "en": "Registry" }, "desc": { "es": "Listado de la hacienda, exportable a Excel.", "en": "Herd listing, exportable to Excel." } },
+        { "src": "./assets/img/ganaderia-estadisticas.webp", "title": { "es": "Estadísticas", "en": "Statistics" }, "desc": { "es": "Composición del rodeo calculada sobre la base local.", "en": "Herd composition computed from the local database." } }
+      ]
+    },
+    {
+      "id": "compras",
+      "year": "2024",
+      "title": { "es": "LMR Compras", "en": "LMR Purchasing" },
+      "context": { "es": "Grupo LMR · Circuito de aprobación", "en": "Grupo LMR · Approval flow" },
+      "summary": {
+        "es": "Solicitudes de compra de punta a punta: una persona pide, otra aprueba y compras arma el presupuesto. Cada paso notifica al siguiente.",
+        "en": "Purchase requests end to end: one person asks, another approves and purchasing builds the quote. Each step notifies the next."
+      },
+      "highlights": {
+        "es": ["Estados de la solicitud con notificaciones en cada cambio.", "Vistas distintas para solicitante, aprobador y compras.", "Comprobantes en PDF a partir de lo aprobado."],
+        "en": ["Request states with notifications on every change.", "Separate views for requester, approver and purchasing.", "PDF documents generated from approved items."]
+      },
+      "cv": {
+        "es": "Circuito de solicitud, aprobación y compra con notificaciones. Publicada en Google Play.",
+        "en": "Request, approval and purchasing flow with notifications. Published on Google Play."
+      },
+      "stack": ["Flutter", "Firebase Auth", "Firestore", "PDF"],
+      "links": [{ "url": "https://play.google.com/store/apps/details?id=com.grupolmr.compras", "label": "Google Play" }],
+      "gallery": [
+        { "src": "./assets/img/compras-modulo.webp", "title": { "es": "Módulo de compras", "en": "Purchasing module" }, "desc": { "es": "Compras en curso con los ítems recibidos de cada una.", "en": "Ongoing purchases with the items received for each." } },
+        { "src": "./assets/img/compras-solicitar.webp", "title": { "es": "Solicitudes", "en": "Requests" }, "desc": { "es": "Pedidos separados por estado.", "en": "Requests split by status." } }
       ]
     }
   ]

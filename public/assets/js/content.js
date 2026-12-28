@@ -1,81 +1,30 @@
-/** Render de Stack y Formación a partir de data/site.json. */
+/** Experiencia, formación y stack desde data/site.json. */
+import { h, reveal } from './dom.js';
+import { pick, onLangChange } from './i18n.js';
 
-import { pick, t, onLangChange } from './i18n.js';
+let data;
+export const getStack = () => data?.stack ?? [];
 
-let data = null;
+function render() {
+    document.getElementById('log').replaceChildren(...data.experience.map((e) =>
+        h('li', { class: `reveal${e.current ? ' is-now' : ''}` },
+            h('span', { class: 'log__when' }, pick(e.period)),
+            h('div', {}, h('h3', {}, pick(e.org)), h('p', {}, pick(e.title)), h('p', {}, pick(e.desc))))));
 
-const el = (tag, className, text) => {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text != null) node.textContent = text;
-    return node;
-};
+    document.getElementById('edu').replaceChildren(...data.education.map((e) =>
+        h('li', { class: 'reveal' }, h('span', { class: 'log__when' }, e.period), h('strong', {}, pick(e.title)), `${e.org}. ${pick(e.note)}.`)));
 
-function renderStack() {
-    const grid = document.getElementById('stack-grid');
-    if (!grid || !data?.stack) return;
-
-    grid.replaceChildren(
-        ...data.stack.map((group) => {
-            const card = el('article', 'stack-card reveal');
-            card.append(el('h3', 'stack-card__title', pick(group.title)));
-
-            const chips = el('ul', 'chips');
-            chips.append(...group.items.map((item) => el('li', 'chip', item)));
-            card.append(chips);
-            return card;
-        })
-    );
+    const sp = (c, text) => h('span', { class: c }, text);
+    document.getElementById('code').replaceChildren(
+        h('div', {}, sp('w', 'const '), sp('v', 'stack'), ' = {'),
+        ...data.stack.map((g) => h('div', { class: 'in' }, sp('k', pick(g.title).toLowerCase()), ': [',
+            g.items.flatMap((x, i) => [i ? ', ' : '', sp('s', `'${x}'`)]), '],')),
+        h('div', {}, '};'));
+    reveal();
 }
 
-function renderTimeline() {
-    const list = document.getElementById('timeline');
-    if (!list || !data?.timeline) return;
-
-    const entries = data.timeline.filter((entry) => !entry.draft);
-
-    list.replaceChildren(
-        ...entries.map((entry) => {
-            const item = el('li', 'tl-item reveal');
-            const card = el('div', 'tl-card');
-
-            if (entry.logo) {
-                const logo = el('img', 'tl-card__logo');
-                logo.src = entry.logo;
-                logo.alt = entry.org || '';
-                logo.loading = 'lazy';
-                card.append(logo);
-            }
-
-            const body = el('div');
-            body.append(el('span', 'tl-card__tag', t(entry.type === 'work' ? 'education.work' : 'education.study')));
-            body.append(el('p', 'tl-card__period', pick(entry.period)));
-            body.append(el('h3', 'tl-card__title', pick(entry.title)));
-            if (entry.org) body.append(el('p', 'tl-card__org', entry.org));
-            const desc = pick(entry.desc);
-            if (desc) body.append(el('p', 'tl-card__desc', desc));
-
-            card.append(body);
-            item.append(card);
-            return item;
-        })
-    );
-}
-
-function renderAll(revealObserver) {
-    renderStack();
-    renderTimeline();
-    document.querySelectorAll('#stack-grid .reveal, #timeline .reveal').forEach((node) => {
-        if (revealObserver?.observe) revealObserver.observe(node);
-        else node.classList.add('is-visible');
-    });
-}
-
-export async function initContent(revealObserver) {
-    const res = await fetch('./data/site.json');
-    if (!res.ok) throw new Error('No se pudo cargar data/site.json');
-    data = await res.json();
-
-    renderAll(revealObserver);
-    onLangChange(() => renderAll(revealObserver));
+export async function initContent() {
+    data = await (await fetch('./data/site.json')).json();
+    render();
+    onLangChange(render);
 }

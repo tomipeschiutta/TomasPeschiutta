@@ -2,413 +2,172 @@
 <html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tomás Peschiutta | Desarrollador Full-Stack</title>
-    <meta name="description" content="Desarrollador Full-Stack. Diseño y construyo el sistema completo: APIs, bases de datos, aplicaciones web y móviles.">
+    <meta name="description" content="Desarrollador full-stack. Construyo sistemas completos: base de datos, API, web y apps publicadas en Google Play y App Store.">
     <meta name="author" content="Tomás Peschiutta">
-    <meta name="robots" content="index,follow">
-    <meta name="theme-color" content="#0a0e14">
-    <link rel="canonical" href="https://tomaspeschiutta-e1257.web.app/">
+    <meta name="theme-color" content="#0f1218">
+    <link rel="canonical" href="https://tomaspeschiutta.com.ar/">
 
-    <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_AR">
-    <meta property="og:url" content="https://tomaspeschiutta-e1257.web.app/">
-    <meta property="og:site_name" content="Tomás Peschiutta">
+    <meta property="og:url" content="https://tomaspeschiutta.com.ar/">
     <meta property="og:title" content="Tomás Peschiutta | Desarrollador Full-Stack">
-    <meta property="og:description" content="Diseño y construyo el sistema completo: APIs, bases de datos, aplicaciones web y móviles.">
-    <meta property="og:image" content="https://tomaspeschiutta-e1257.web.app/assets/images/image-home.png">
+    <meta property="og:description" content="Sistemas completos: base de datos, API, web y apps publicadas en las tiendas.">
+    <meta property="og:image" content="https://tomaspeschiutta.com.ar/assets/img/og.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/main.css">
-    <link rel="icon" href="./assets/images/favicon.png" type="image/png">
+    <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 
-    <!-- Evita el parpadeo de tema al cargar -->
     <script>
-        (() => {
-            // Oscuro por defecto; solo cambia si el visitante lo eligió.
-            document.documentElement.dataset.theme =
-                localStorage.getItem('tp-theme') === 'light' ? 'light' : 'dark';
-            const lang = localStorage.getItem('tp-lang');
-            if (lang) document.documentElement.lang = lang;
-        })();
+        // Antes de pintar: tema guardado y marca de que hay JS (sin JS todo queda visible).
+        document.documentElement.classList.add('js');
+        try { if (localStorage.getItem('tp-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
     </script>
-
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Tomás Peschiutta",
-      "jobTitle": "Desarrollador Full-Stack",
-      "email": "mailto:tomipeschiutta@gmail.com",
-      "url": "https://tomaspeschiutta-e1257.web.app/",
-      "sameAs": [
-        "https://github.com/tomipeschiutta",
-        "https://www.linkedin.com/in/tomas-peschiutta-563571268/"
-      ],
-      "knowsAbout": ["Desarrollo Full-Stack", "APIs REST", "Bases de datos", "Flutter", "Firebase", "JavaScript", "Python", "SQL"]
+      "@context": "https://schema.org", "@type": "Person",
+      "name": "Tomás Peschiutta", "jobTitle": "Desarrollador Full-Stack",
+      "url": "https://tomaspeschiutta.com.ar/",
+      "worksFor": { "@type": "Organization", "name": "Fantini Ladrillos" },
+      "sameAs": ["https://github.com/tomipeschiutta", "https://www.linkedin.com/in/tomas-peschiutta-563571268/"]
     }
     </script>
 </head>
-
 <body>
-    <a class="skip-link" href="#main" data-i18n="a11y.skip">Ir al contenido</a>
+    <a class="skip" href="#main" data-i18n="a11y.skip">Ir al contenido</a>
 
-    <!-- Sprite de iconos -->
-    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-        <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.73.5.99 5.24.99 11.5c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53l-.02-1.86c-3.06.67-3.71-1.47-3.71-1.47-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.69 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.02 1.13a10.4 10.4 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.12 1.75 1.12 2.95 0 4.23-2.57 5.16-5.02 5.43.4.34.75 1.02.75 2.06l-.01 3.05c0 .29.2.64.76.53A11.02 11.02 0 0 0 23 11.5C23 5.24 18.27.5 12 .5Z"/></symbol>
-        <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.2 8.5h3.5V21H3.2V8.5Zm5.9 0h3.35v1.7h.05c.47-.85 1.6-1.75 3.3-1.75 3.53 0 4.18 2.24 4.18 5.15V21h-3.5v-5.7c0-1.36-.02-3.1-1.94-3.1-1.94 0-2.24 1.47-2.24 3v5.8H9.1V8.5Z"/></symbol>
-        <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 5.1a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.75a3.05 3.05 0 1 1 0-6.1 3.05 3.05 0 0 1 0 6.1Zm5.98-7.94a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0Z"/></symbol>
-        <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5h18v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6.5L21 7"/></symbol>
-        <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></symbol>
-        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-6-6m6 6-6 6"/></symbol>
-        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol>
-        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
-        <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-        <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
-        <symbol id="i-sun" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.42-1.42M4.92 19.08l1.42-1.42m0-11.32L4.92 4.92m14.16 14.16-1.42-1.42"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-        <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
-        <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4 12.5 5 5L20 6.5"/></symbol>
-        <symbol id="i-server" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 5.5h18v5H3v-5Zm0 8h18v5H3v-5ZM6.5 8h.01M6.5 16h.01"/></symbol>
-        <symbol id="i-layout" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h18v15H3v-15Zm0 5h18M9 9.5v10"/></symbol>
-        <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 2.5h10a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5Zm3.5 15.5h3"/></symbol>
-    </svg>
-
-    <!-- ===== Header ===== -->
-    <header class="site-header" id="site-header">
-        <div class="shell site-header__inner">
-            <a href="#home" class="brand" aria-label="Tomás Peschiutta">
-                <span class="brand__mark">TP</span>
-                <span class="brand__text">Tomás Peschiutta</span>
-            </a>
-
-            <nav class="nav" id="nav" aria-label="Principal">
-                <ul class="nav__list">
-                    <li><a href="#home" class="nav__link is-active" data-i18n="nav.home">Inicio</a></li>
-                    <li><a href="#sobre-mi" class="nav__link" data-i18n="nav.about">Sobre mí</a></li>
-                    <li><a href="#stack" class="nav__link" data-i18n="nav.stack">Stack</a></li>
-                    <li><a href="#proyectos" class="nav__link" data-i18n="nav.projects">Proyectos</a></li>
-                    <li><a href="#formacion" class="nav__link" data-i18n="nav.education">Formación</a></li>
-                    <li><a href="#contacto" class="nav__link" data-i18n="nav.contact">Contacto</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-tools">
-                <div class="lang-switch" role="group" aria-label="Idioma / Language">
-                    <button type="button" class="lang-switch__btn is-active" data-lang="es">ES</button>
-                    <button type="button" class="lang-switch__btn" data-lang="en">EN</button>
-                </div>
-
-                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema" data-i18n-attr="aria-label:a11y.theme">
-                    <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
-                    <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
-                </button>
-
-                <button type="button" class="burger" id="burger" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" data-i18n-attr="aria-label:a11y.menu">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
+    <header class="bar">
+        <a class="bar__brand" href="#inicio" aria-label="Tomás Peschiutta"><span aria-hidden="true">~/</span>tomas</a>
+        <nav class="tabs" id="tabs" aria-label="Principal">
+            <a href="#proyectos" data-i18n="nav.projects">proyectos</a>
+            <a href="#experiencia" data-i18n="nav.experience">experiencia</a>
+            <a href="#stack" data-i18n="nav.stack">stack</a>
+            <a href="#sobre-mi" data-i18n="nav.about">sobre mí</a>
+            <a href="#contacto" data-i18n="nav.contact">contacto</a>
+        </nav>
+        <div class="bar__tools">
+            <button type="button" class="tool" id="lang" aria-label="Switch to English">EN</button>
+            <button type="button" class="tool" id="theme" aria-label="Cambiar tema" data-i18n-attr="aria-label:a11y.theme">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+            </button>
         </div>
     </header>
 
     <main id="main">
-        <!-- ===== Hero ===== -->
-        <section class="hero" id="home">
-            <div class="hero__glow" aria-hidden="true"></div>
-
-            <div class="shell hero__inner">
-                <div class="hero__content">
-                    <p class="eyebrow reveal">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        <span data-i18n="hero.available">Disponible para nuevos proyectos</span>
-                    </p>
-
-                    <h1 class="hero__title reveal">
-                        <span class="hero__greeting" data-i18n="hero.greeting">Hola, soy</span>
-                        <span class="hero__name">Tomás Peschiutta</span>
-                    </h1>
-
-                    <p class="hero__role reveal">
-                        <span class="typed" id="typed" aria-live="polite"></span><span class="caret" aria-hidden="true"></span>
-                    </p>
-
-                    <p class="hero__lead reveal" data-i18n="hero.lead">
-                        Diseño y construyo el sistema completo: el modelo de datos, la API que lo expone
-                        y la interfaz —web, móvil o escritorio— con la que el usuario final trabaja.
-                    </p>
-
-                    <div class="hero__actions reveal">
-                        <a href="#proyectos" class="btn btn--primary">
-                            <span data-i18n="hero.ctaProjects">Ver proyectos</span>
-                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-                        </a>
-                        <a href="https://drive.google.com/file/d/13EIvFcYQYUe-hRErYZYmg_Eb3amALPSM/view?usp=sharing"
-                           class="btn btn--ghost" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
-                            <span data-i18n="hero.ctaCv">Descargar CV</span>
-                        </a>
+        <section class="hero" id="inicio" data-name="inicio">
+            <canvas class="hero__bg" id="bg" aria-hidden="true"></canvas>
+            <div class="wrap hero__grid">
+                <div class="hero__text">
+                    <h1>Tomás<br>Peschiutta</h1>
+                    <p class="hero__role" data-i18n="hero.role">Desarrollador full-stack</p>
+                    <p class="hero__lead" data-i18n="hero.lead">Construyo sistemas completos: la base de datos, la API, la web y la app que termina en el teléfono de la gente.</p>
+                    <div class="actions">
+                        <a class="btn btn--main" href="#proyectos" data-i18n="hero.ctaProjects">Ver proyectos</a>
+                        <a class="btn" id="cv" href="./cv/Tomas-Peschiutta-CV-es.pdf" download data-i18n="hero.ctaCv">Descargar CV</a>
                     </div>
+                </div>
 
-                    <ul class="hero__stats reveal">
-                        <li>
-                            <strong data-count="3">3</strong>
-                            <span data-i18n="hero.statApps">apps en producción</span>
-                        </li>
-                        <li>
-                            <strong data-count="8" data-suffix="+">8+</strong>
-                            <span data-i18n="hero.statYears">años programando</span>
-                        </li>
-                        <li>
-                            <strong data-count="3">3</strong>
-                            <span data-i18n="hero.statPlatforms">plataformas: web, móvil y escritorio</span>
-                        </li>
+                <div class="term" id="term">
+                    <div class="term__head"><span class="term__title">tomas@portfolio</span></div>
+                    <div class="term__body" id="term-body">
+                        <div id="term-out" role="log"></div>
+                        <form class="term__line" id="term-form" autocomplete="off">
+                            <label for="term-in"><span class="term__ps" aria-hidden="true">❯</span><span class="sr" data-i18n="term.label">Escribí un comando</span></label>
+                            <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="go">
+                        </form>
+                    </div>
+                    <div class="term__keys" id="term-keys"></div>
+                </div>
+            </div>
+
+            <dl class="wrap facts">
+                <div><dt data-i18n="facts.apps">apps publicadas en tiendas</dt><dd data-count="5">5</dd></div>
+                <div><dt data-i18n="facts.years">años desarrollando</dt><dd data-count="9">9</dd></div>
+                <div><dt data-i18n="facts.modules">módulos en el sistema Fantini</dt><dd data-count="20" data-suffix="+">20+</dd></div>
+            </dl>
+        </section>
+
+        <section class="section" id="proyectos" data-name="proyectos">
+            <div class="wrap">
+                <h2 class="reveal" data-i18n="projects.title">Proyectos</h2>
+                <p class="section__lead reveal" data-i18n="projects.desc">Todo lo que ves acá está en uso.</p>
+                <div id="featured"></div>
+                <h3 class="more reveal" data-i18n="projects.more">También en funcionamiento</h3>
+                <div class="cards" id="cards"></div>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="experiencia" data-name="experiencia">
+            <div class="wrap">
+                <h2 class="reveal" data-i18n="experience.title">Experiencia</h2>
+                <ol class="log" id="log"></ol>
+                <h3 class="more reveal" data-i18n="experience.education">Formación</h3>
+                <ul class="edu" id="edu"></ul>
+            </div>
+        </section>
+
+        <section class="section" id="stack" data-name="stack">
+            <div class="wrap">
+                <h2 class="reveal" data-i18n="stack.title">Stack</h2>
+                <p class="section__lead reveal" data-i18n="stack.desc">Lo que uso en los proyectos de arriba.</p>
+                <div class="code reveal" id="code"></div>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="sobre-mi" data-name="sobre-mi">
+            <div class="wrap about">
+                <img class="about__photo reveal" src="./assets/img/tomas.webp" alt="Tomás Peschiutta" width="640" height="853" loading="lazy">
+                <div class="reveal">
+                    <h2 data-i18n="about.title">Sobre mí</h2>
+                    <p data-i18n="about.p1"></p>
+                    <p data-i18n="about.p2"></p>
+                    <p data-i18n="about.p3"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contacto" data-name="contacto">
+            <div class="wrap contact">
+                <div class="reveal">
+                    <h2 data-i18n="contact.title">Contacto</h2>
+                    <p class="section__lead" data-i18n="contact.desc">¿Tenés un proyecto o una búsqueda abierta? Escribime.</p>
+                    <ul class="contact__links">
+                        <li><a href="mailto:tomipeschiutta@gmail.com">tomipeschiutta@gmail.com</a></li>
+                        <li><a href="https://www.linkedin.com/in/tomas-peschiutta-563571268/" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://github.com/tomipeschiutta" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.instagram.com/tomipeschiutta/" target="_blank" rel="noopener">Instagram</a></li>
                     </ul>
-
-                    <ul class="social reveal">
-                        <li><a href="https://github.com/tomipeschiutta" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
-                        <li><a href="https://www.linkedin.com/in/tomas-peschiutta-563571268/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
-                        <li><a href="https://www.instagram.com/tomipeschiutta/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
-                        <li><a href="mailto:tomipeschiutta@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
-                    </ul>
                 </div>
-
-                <div class="hero__visual reveal">
-                    <div class="hero__visual-glow" aria-hidden="true"></div>
-                    <img src="./assets/images/image-home.png" alt="" width="920" height="780" fetchpriority="high" decoding="async">
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== Sobre mí ===== -->
-        <section class="section" id="sobre-mi">
-            <div class="shell">
-                <header class="section__head reveal">
-                    <p class="section__label" data-i18n="about.label">01 — Perfil</p>
-                    <h2 class="section__title" data-i18n="about.title">Sobre mí</h2>
-                </header>
-
-                <div class="about">
-                  <div class="about__intro">
-                    <figure class="about__photo reveal">
-                        <img src="./assets/images/image-sobreMi.png" alt="Tomás Peschiutta" width="600" height="800" loading="lazy" decoding="async">
-                    </figure>
-
-                    <div class="about__text reveal">
-                        <p data-i18n="about.p1">
-                            Soy Técnico Superior en Programación y desarrollador full-stack. Trabajo el ciclo
-                            completo de un producto: relevo el proceso real del negocio, modelo la base de datos,
-                            construyo la API y desarrollo la interfaz que usa el cliente.
-                        </p>
-                        <p data-i18n="about.p2">
-                            La mayoría de lo que hice está en producción resolviendo procesos concretos:
-                            circuitos de aprobación de compras, trazabilidad ganadera y carga de pedidos
-                            integrada a un sistema de gestión. Me interesa que el software funcione
-                            offline, sincronice bien y no le complique la vida a quien lo usa.
-                        </p>
-
-                        <ul class="about__points">
-                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.point1">Integración con sistemas de gestión existentes vía API REST</span></li>
-                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.point2">Arquitectura offline-first con sincronización a la nube</span></li>
-                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.point3">Autenticación y control de acceso por roles</span></li>
-                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.point4">Una sola base de código para web, móvil y escritorio</span></li>
-                        </ul>
-                    </div>
-                  </div>
-
-                    <div class="about__cards">
-                        <article class="card card--service reveal">
-                            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-server"></use></svg>
-                            <h3 data-i18n="about.s1Title">Backend &amp; datos</h3>
-                            <p data-i18n="about.s1Text">Modelado relacional, consultas SQL, APIs REST, autenticación y reglas de negocio del lado del servidor.</p>
-                        </article>
-                        <article class="card card--service reveal">
-                            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-layout"></use></svg>
-                            <h3 data-i18n="about.s2Title">Web</h3>
-                            <p data-i18n="about.s2Text">Interfaces responsivas y accesibles, consumo de APIs, dashboards y paneles de administración.</p>
-                        </article>
-                        <article class="card card--service reveal">
-                            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-phone"></use></svg>
-                            <h3 data-i18n="about.s3Title">Móvil &amp; escritorio</h3>
-                            <p data-i18n="about.s3Text">Aplicaciones multiplataforma con almacenamiento local, uso sin conexión y sincronización posterior.</p>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== Stack ===== -->
-        <section class="section section--alt" id="stack">
-            <div class="shell">
-                <header class="section__head reveal">
-                    <p class="section__label" data-i18n="stack.label">02 — Tecnologías</p>
-                    <h2 class="section__title" data-i18n="stack.title">Stack</h2>
-                    <p class="section__desc" data-i18n="stack.desc">Herramientas con las que trabajo habitualmente, agrupadas por capa.</p>
-                </header>
-
-                <div class="stack-grid" id="stack-grid"><!-- render JS --></div>
-            </div>
-        </section>
-
-        <!-- ===== Proyectos ===== -->
-        <section class="section" id="proyectos">
-            <div class="shell">
-                <header class="section__head reveal">
-                    <p class="section__label" data-i18n="projects.label">03 — Trabajo</p>
-                    <h2 class="section__title" data-i18n="projects.title">Proyectos</h2>
-                    <p class="section__desc" data-i18n="projects.desc">Sistemas que construí de punta a punta. Entrá a cada uno para ver las pantallas y las decisiones técnicas.</p>
-                </header>
-
-                <div class="filters reveal" id="filters" role="group" aria-label="Filtrar proyectos"><!-- render JS --></div>
-
-                <div class="projects-grid" id="projects-grid"><!-- render JS --></div>
-
-                <p class="projects-empty" id="projects-empty" hidden data-i18n="projects.empty">No hay proyectos en esta categoría todavía.</p>
-            </div>
-        </section>
-
-        <!-- ===== Formación ===== -->
-        <section class="section section--alt" id="formacion">
-            <div class="shell">
-                <header class="section__head reveal">
-                    <p class="section__label" data-i18n="education.label">04 — Recorrido</p>
-                    <h2 class="section__title" data-i18n="education.title">Formación</h2>
-                </header>
-
-                <ol class="timeline" id="timeline"><!-- render JS --></ol>
-            </div>
-        </section>
-
-        <!-- ===== Contacto ===== -->
-        <section class="section" id="contacto">
-            <div class="shell">
-                <header class="section__head reveal">
-                    <p class="section__label" data-i18n="contact.label">05 — Hablemos</p>
-                    <h2 class="section__title" data-i18n="contact.title">Contacto</h2>
-                    <p class="section__desc" data-i18n="contact.desc">¿Tenés un proyecto o una búsqueda abierta? Escribime y te respondo a la brevedad.</p>
-                </header>
-
-                <div class="contact">
-                    <div class="contact__aside reveal">
-                        <a class="contact-card" href="mailto:tomipeschiutta@gmail.com">
-                            <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
-                            <span class="contact-card__label" data-i18n="contact.email">Email</span>
-                            <span class="contact-card__value">tomipeschiutta@gmail.com</span>
-                        </a>
-                        <a class="contact-card" href="https://www.linkedin.com/in/tomas-peschiutta-563571268/" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
-                            <span class="contact-card__label">LinkedIn</span>
-                            <span class="contact-card__value">/tomas-peschiutta</span>
-                        </a>
-                        <a class="contact-card" href="https://github.com/tomipeschiutta" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
-                            <span class="contact-card__label">GitHub</span>
-                            <span class="contact-card__value">@tomipeschiutta</span>
-                        </a>
-                    </div>
-
-                    <form class="contact__form reveal" id="contact-form" novalidate>
-                        <div class="field">
-                            <label for="name" data-i18n="contact.fName">Nombre</label>
-                            <input type="text" id="name" name="name" autocomplete="name" required>
-                            <small class="field__error" data-error-for="name"></small>
-                        </div>
-                        <div class="field">
-                            <label for="email" data-i18n="contact.fEmail">Email</label>
-                            <input type="email" id="email" name="email" autocomplete="email" required>
-                            <small class="field__error" data-error-for="email"></small>
-                        </div>
-                        <div class="field">
-                            <label for="subject" data-i18n="contact.fSubject">Asunto</label>
-                            <input type="text" id="subject" name="subject" required>
-                            <small class="field__error" data-error-for="subject"></small>
-                        </div>
-                        <div class="field">
-                            <label for="message" data-i18n="contact.fMessage">Mensaje</label>
-                            <textarea id="message" name="message" rows="5" required></textarea>
-                            <small class="field__error" data-error-for="message"></small>
-                        </div>
-
-                        <button type="submit" class="btn btn--primary btn--block" id="submit-btn">
-                            <span data-i18n="contact.send">Enviar mensaje</span>
-                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-                        </button>
-
-                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-                    </form>
-                </div>
+                <form class="form reveal" id="contact-form" novalidate>
+                    <div class="field"><label for="name" data-i18n="contact.fName">Nombre</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><small class="field__error" id="e-name"></small></div>
+                    <div class="field"><label for="email" data-i18n="contact.fEmail">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><small class="field__error" id="e-email"></small></div>
+                    <div class="field field--wide"><label for="subject" data-i18n="contact.fSubject">Asunto</label><input id="subject" name="subject" type="text" required aria-describedby="e-subject"><small class="field__error" id="e-subject"></small></div>
+                    <div class="field field--wide"><label for="message" data-i18n="contact.fMessage">Mensaje</label><textarea id="message" name="message" rows="5" required aria-describedby="e-message"></textarea><small class="field__error" id="e-message"></small></div>
+                    <button type="submit" class="btn btn--main" id="submit-btn"><span data-i18n="contact.send">Escribir el correo</span></button>
+                    <p class="form-status" id="form-status" role="status"></p>
+                </form>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="shell site-footer__inner">
-            <p class="site-footer__copy">
-                © <span id="year">2026</span> Tomás Peschiutta
-            </p>
-            <ul class="social social--sm">
-                <li><a href="https://github.com/tomipeschiutta" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
-                <li><a href="https://www.linkedin.com/in/tomas-peschiutta-563571268/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
-                <li><a href="https://www.instagram.com/tomipeschiutta/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
-            </ul>
-        </div>
-    </footer>
+    <footer class="foot"><div class="wrap">© <span id="year">2026</span> Tomás Peschiutta · Jesús María, Córdoba, Argentina</div></footer>
 
-    <button type="button" class="go-top" id="go-top" aria-label="Volver arriba" data-i18n-attr="aria-label:a11y.goTop">
-        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
-    </button>
-
-    <!-- ===== Modal de proyecto (único, reutilizable) ===== -->
-    <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-        <div class="modal__backdrop" data-close></div>
-
-        <div class="modal__panel" role="document">
-            <button type="button" class="icon-btn modal__close" data-close aria-label="Cerrar" data-i18n-attr="aria-label:a11y.close">
-                <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
-            </button>
-
-            <div class="modal__media">
-                <div class="gallery" id="gallery"><!-- render JS --></div>
-
-                <button type="button" class="gallery__nav gallery__nav--prev" id="gallery-prev" aria-label="Anterior" data-i18n-attr="aria-label:a11y.prev">
-                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-                </button>
-                <button type="button" class="gallery__nav gallery__nav--next" id="gallery-next" aria-label="Siguiente" data-i18n-attr="aria-label:a11y.next">
-                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-                </button>
-
-                <div class="gallery__dots" id="gallery-dots" role="tablist" aria-label="Pantallas"></div>
-            </div>
-
-            <div class="modal__body">
-                <p class="modal__eyebrow" id="modal-eyebrow"></p>
-                <h2 class="modal__title" id="modal-title"></h2>
-                <p class="modal__summary" id="modal-summary"></p>
-
-                <div class="modal__section">
-                    <h3 data-i18n="modal.screen">Pantalla</h3>
-                    <p class="modal__caption" id="modal-caption"></p>
-                </div>
-
-                <div class="modal__section">
-                    <h3 data-i18n="modal.highlights">Puntos técnicos</h3>
-                    <ul class="modal__highlights" id="modal-highlights"></ul>
-                </div>
-
-                <div class="modal__section">
-                    <h3 data-i18n="modal.stack">Stack</h3>
-                    <ul class="chips" id="modal-stack"></ul>
-                </div>
-
-                <div class="modal__links" id="modal-links"></div>
-            </div>
-        </div>
+    <div class="status" aria-hidden="true">
+        <span class="status__mode">NORMAL</span><span id="st-file">~/inicio</span><span class="status__gap"></span><span id="st-lang">es-AR</span><span id="st-pos">0%</span>
     </div>
+
+    <dialog class="modal" id="modal" aria-labelledby="m-title">
+        <button type="button" class="tool modal__close" id="m-close" aria-label="Cerrar" data-i18n-attr="aria-label:a11y.close">✕</button>
+        <div class="modal__in">
+            <div class="modal__media" id="m-media"></div>
+            <div class="modal__text" id="m-text"></div>
+        </div>
+    </dialog>
 
     <script type="module" src="./assets/js/main.js"></script>
 </body>

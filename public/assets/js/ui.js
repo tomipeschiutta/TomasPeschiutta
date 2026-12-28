@@ -1,222 +1,85 @@
-/** Interacciones generales: tema, menú, scroll, animaciones. */
+/** Tema, idioma, pestañas, barra de estado, contadores y efectos de scroll. */
+import { calm } from './dom.js';
+import { getLang, setLang, onLangChange } from './i18n.js';
 
-import { t, onLangChange } from './i18n.js';
+const $ = (id) => document.getElementById(id);
 
-const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- Tema claro / oscuro ---------- */
-export function initTheme() {
-    const toggle = document.getElementById('theme-toggle');
-    const meta = document.querySelector('meta[name="theme-color"]');
-
-    const paint = (theme) => {
-        document.documentElement.dataset.theme = theme;
-        localStorage.setItem('tp-theme', theme);
-        meta?.setAttribute('content', theme === 'dark' ? '#0a0e14' : '#ffffff');
+export function toggleTheme() {
+    const apply = () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('tp-theme', next);
+        document.querySelector('meta[name="theme-color"]').content = next === 'light' ? '#f7f8fa' : '#0f1218';
     };
+    if (document.startViewTransition && !calm) document.startViewTransition(apply);
+    else apply();
+}
+export const toggleLang = () => setLang(getLang() === 'es' ? 'en' : 'es');
 
-    // El tema arranca en oscuro (lo fija el script inline del <head>).
-    toggle?.addEventListener('click', () => {
-        paint(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-    });
+function syncLang() {
+    const es = getLang() === 'es';
+    $('lang').textContent = es ? 'EN' : 'ES';
+    $('lang').setAttribute('aria-label', es ? 'Switch to English' : 'Cambiar a español');
+    $('st-lang').textContent = es ? 'es-AR' : 'en-US';
+    $('cv').href = `./cv/Tomas-Peschiutta-CV-${getLang()}.pdf`;
 }
 
-/* ---------- Header, menú móvil y scrollspy ---------- */
-export function initNav() {
-    const header = document.getElementById('site-header');
-    const burger = document.getElementById('burger');
-    const nav = document.getElementById('nav');
-    const links = [...document.querySelectorAll('.nav__link')];
-    const goTop = document.getElementById('go-top');
+function initScroll() {
+    const sections = [...document.querySelectorAll('main > section')];
+    const tabs = [...document.querySelectorAll('#tabs a')];
+    let current = '', busy = false;
 
-    const closeMenu = () => {
-        nav.classList.remove('is-open');
-        burger.setAttribute('aria-expanded', 'false');
-        burger.setAttribute('aria-label', t('a11y.menu', 'Abrir menú'));
-        document.body.classList.remove('is-locked');
-    };
-
-    burger?.addEventListener('click', () => {
-        const open = burger.getAttribute('aria-expanded') === 'true';
-        if (open) return closeMenu();
-        nav.classList.add('is-open');
-        burger.setAttribute('aria-expanded', 'true');
-        burger.setAttribute('aria-label', t('a11y.menuClose', 'Cerrar menú'));
-    });
-
-    nav?.addEventListener('click', (e) => {
-        if (e.target.closest('.nav__link')) closeMenu();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav?.classList.contains('is-open')) closeMenu();
-    });
-
-    // Cierra el menú si se pasa a desktop con el panel abierto.
-    matchMedia('(min-width: 901px)').addEventListener('change', (e) => {
-        if (e.matches) closeMenu();
-    });
-
-    let ticking = false;
-    const onScroll = () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-            const y = window.scrollY;
-            header?.classList.toggle('is-scrolled', y > 8);
-            goTop?.classList.toggle('is-visible', y > 500);
-            ticking = false;
-        });
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    goTop?.addEventListener('click', () => {
-        scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    });
-
-    // Sección activa en el menú.
-    const sections = [...document.querySelectorAll('main section[id]')];
-    const setActive = (id) => {
-        links.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`));
-    };
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-            const visible = entries
-                .filter((e) => e.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-            if (visible) setActive(visible.target.id);
-        },
-        { rootMargin: '-45% 0px -50% 0px', threshold: [0, .25, .5, 1] }
-    );
-    sections.forEach((section) => observer.observe(section));
-}
-
-/* ---------- Animación de entrada ---------- */
-export function initReveal() {
-    if (prefersReducedMotion) {
-        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
-        return { observe: () => {} };
-    }
-
-    const observer = new IntersectionObserver(
-        (entries, obs) => {
-            entries.forEach((entry, i) => {
-                if (!entry.isIntersecting) return;
-                setTimeout(() => entry.target.classList.add('is-visible'), i * 70);
-                obs.unobserve(entry.target);
+    const update = () => {
+        busy = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const pos = max > 0 ? scrollY / max : 0;
+        $('st-pos').textContent = `${Math.round(pos * 100)}%`;
+        // La última sección puede no llegar arriba de todo: al final de la página, es la actual.
+        const now = pos > 0.995 ? sections.at(-1)
+            : sections.findLast((s) => s.getBoundingClientRect().top < innerHeight * 0.4) ?? sections[0];
+        if (now.id !== current) {
+            current = now.id;
+            $('st-file').textContent = `~/${now.dataset.name}`;
+            tabs.forEach((a) => {
+                const on = a.hash === `#${current}`;
+                a.classList.toggle('is-on', on);
+                if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+                if (on) a.parentElement.scrollTo({ left: a.offsetLeft - 60, behavior: calm ? 'auto' : 'smooth' });
             });
-        },
-        { threshold: .12, rootMargin: '0px 0px -8% 0px' }
-    );
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    return observer;
-}
-
-/* ---------- Texto rotativo del hero ---------- */
-export function initTyped() {
-    const target = document.getElementById('typed');
-    if (!target) return;
-
-    let timer;
-    let roles = [];
-
-    const start = () => {
-        clearTimeout(timer);
-        roles = t('hero.roles', []);
-        if (!Array.isArray(roles) || !roles.length) return;
-
-        if (prefersReducedMotion) {
-            target.textContent = roles[0];
-            return;
         }
-
-        let index = 0;
-        let chars = 0;
-        let deleting = false;
-
-        const tick = () => {
-            const word = roles[index];
-            chars += deleting ? -1 : 1;
-            target.textContent = word.slice(0, chars);
-
-            let delay = deleting ? 35 : 65;
-            if (!deleting && chars === word.length) {
-                delay = 2200;
-                deleting = true;
-            } else if (deleting && chars === 0) {
-                deleting = false;
-                index = (index + 1) % roles.length;
-                delay = 350;
-            }
-            timer = setTimeout(tick, delay);
-        };
-
-        tick();
+        if (calm) return;
+        const log = $('log').getBoundingClientRect();
+        $('log').style.setProperty('--grow', Math.max(0, Math.min(1, (innerHeight * 0.7 - log.top) / log.height)));
+        document.querySelectorAll('.duo').forEach((d) => {
+            const r = d.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < innerHeight) d.style.setProperty('--p', ((r.top + r.height / 2) / innerHeight - 0.5).toFixed(3));
+        });
     };
-
-    start();
-    onLangChange(start);
+    const ask = () => { if (!busy) { busy = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    update();
 }
 
-/* ---------- Números del hero ---------- */
-export function initCounters() {
-    const items = [...document.querySelectorAll('[data-count]')];
-    if (!items.length) return;
-
-    if (prefersReducedMotion) {
-        items.forEach((el) => (el.textContent = el.dataset.count + (el.dataset.suffix || '')));
-        return;
-    }
-
-    const observer = new IntersectionObserver(
-        (entries, obs) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const el = entry.target;
-                const end = Number(el.dataset.count) || 0;
-                const duration = 900;
-                const started = performance.now();
-
-                const suffix = el.dataset.suffix || '';
-                const step = (now) => {
-                    const progress = Math.min((now - started) / duration, 1);
-                    el.textContent = Math.round(end * (1 - Math.pow(1 - progress, 3))) + suffix;
-                    if (progress < 1) requestAnimationFrame(step);
-                };
-                requestAnimationFrame(step);
-                obs.unobserve(el);
-            });
-        },
-        { threshold: .6 }
-    );
-
-    items.forEach((el) => {
-        el.textContent = '0';
-        observer.observe(el);
+function initCounters() {
+    if (calm) return;
+    document.querySelectorAll('[data-count]').forEach((node) => {
+        const end = +node.dataset.count, start = performance.now();
+        const step = (now) => {
+            const k = Math.min(1, Math.max(0, (now - start) / 1100));
+            node.textContent = Math.round(end * (1 - (1 - k) ** 3)) + (node.dataset.suffix ?? '');
+            if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
     });
 }
 
-/* ---------- Selector de idioma ---------- */
-export function initLangSwitch(setLang, getLang) {
-    const buttons = [...document.querySelectorAll('.lang-switch__btn')];
-
-    const sync = () => {
-        buttons.forEach((btn) => {
-            const active = btn.dataset.lang === getLang();
-            btn.classList.toggle('is-active', active);
-            btn.setAttribute('aria-pressed', String(active));
-        });
-    };
-
-    buttons.forEach((btn) => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
-    onLangChange(sync);
-    sync();
-}
-
-export function initYear() {
-    const el = document.getElementById('year');
-    if (el) el.textContent = new Date().getFullYear();
+export function initUi() {
+    $('year').textContent = new Date().getFullYear();
+    $('theme').addEventListener('click', toggleTheme);
+    $('lang').addEventListener('click', toggleLang);
+    syncLang();
+    onLangChange(syncLang);
+    initScroll();
+    initCounters();
 }

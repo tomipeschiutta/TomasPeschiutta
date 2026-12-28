@@ -1,69 +1,58 @@
 {
-  "_comment": "Stack y línea de tiempo. Los nombres de tecnologías no se traducen; los títulos de grupo y las entradas de la timeline sí. En 'timeline', type puede ser 'work' o 'education' y draft:true la oculta.",
-
+  "_comment": "Experiencia, formación y stack. Lo usan el sitio y el CV en PDF (node cv/generar.mjs).",
   "stack": [
+    { "key": "lenguajes", "title": { "es": "Lenguajes", "en": "Languages" }, "items": ["TypeScript", "JavaScript", "Dart", "SQL", "Python"] },
+    { "key": "web", "title": "Web", "items": ["React", "Next.js", "Vite", "Tailwind CSS", "HTML", "CSS"] },
+    { "key": "movil", "title": { "es": "Móvil", "en": "Mobile" }, "items": ["React Native", "Expo", "Flutter", "Google Play", "App Store"] },
+    { "key": "backend", "title": "Backend", "items": ["Node.js", "Express", "API REST", "Firebase", "OAuth", "JWT"] },
+    { "key": "datos", "title": { "es": "Datos", "en": "Data" }, "items": ["PostgreSQL", "SQLite", "Firestore", "MySQL", "SQL Server", "Power BI"] },
+    { "key": "servidores", "title": { "es": "Servidores", "en": "Infrastructure" }, "items": ["Linux", "Caddy", "Nginx", "GitHub Actions", "Docker", "Git"] }
+  ],
+  "experience": [
     {
-      "title": { "es": "Lenguajes", "en": "Languages" },
-      "items": ["JavaScript", "TypeScript", "Dart", "Python", "SQL", "HTML5", "CSS3"]
+      "ref": "fantini", "current": true,
+      "period": { "es": "Mar 2025 — Actualidad", "en": "Mar 2025 — Present" },
+      "org": "Fantini Ladrillos",
+      "title": { "es": "Desarrollador Full-Stack", "en": "Full-Stack Developer" },
+      "desc": {
+        "es": "Desarrollo del sistema interno de la fábrica: portal con ingreso único y permisos, módulo comercial, recursos humanos y reportes, sobre Node.js, React y PostgreSQL. Integración con el sistema de gestión anterior y con WhatsApp, y despliegue automatizado en servidor propio.",
+        "en": "Building the factory's in-house system: portal with single sign-on and permissions, sales module, HR and reporting, on Node.js, React and PostgreSQL. Integration with the previous management system and WhatsApp, and automated deployment to a private server."
+      }
     },
     {
-      "title": { "es": "Frontend", "en": "Frontend" },
-      "items": ["React", "Next.js", "JavaScript (ES6+)", "CSS moderno", "Diseño responsivo", "Accesibilidad", "Consumo de APIs"]
+      "ref": "propios", "current": true,
+      "period": { "es": "2026 — Actualidad", "en": "2026 — Present" },
+      "org": { "es": "Productos propios", "en": "Own products" },
+      "title": { "es": "Desarrollador independiente", "en": "Independent Developer" },
+      "desc": {
+        "es": "Diseño, desarrollo, publicación y mantenimiento de ArgenCore, Cuentik y TuPedido: de la base de datos a la ficha en las tiendas. ArgenCore y Cuentik corren en un servidor Linux que administro yo.",
+        "en": "Design, development, release and maintenance of ArgenCore, Cuentik and TuPedido: from the database to the store listing. ArgenCore and Cuentik run on a Linux server I manage myself."
+      }
     },
     {
-      "title": { "es": "Backend y APIs", "en": "Backend & APIs" },
-      "items": ["Node.js", "Express", "FastAPI", "API REST", "Prisma (ORM)", "Firebase", "Cloud Firestore", "Autenticación OAuth", "Roles y permisos"]
+      "ref": "lmr",
+      "period": { "es": "Abr 2024 — Mar 2025", "en": "Apr 2024 — Mar 2025" },
+      "org": "Grupo LMR",
+      "title": { "es": "Desarrollador", "en": "Developer" },
+      "desc": {
+        "es": "Automatización de procesos, análisis de datos de los distintos sistemas y desarrollo de las apps de Ganadería y Compras.",
+        "en": "Process automation, analysis of data from the company's systems, and development of the Livestock and Purchasing apps."
+      }
     },
     {
-      "title": { "es": "Bases de datos", "en": "Databases" },
-      "items": ["PostgreSQL", "MySQL", "SQL Server", "SQLite", "Firestore", "Modelado relacional"]
-    },
-    {
-      "title": { "es": "Móvil y escritorio", "en": "Mobile & Desktop" },
-      "items": ["Flutter", "Multiplataforma", "Offline-first", "Almacenamiento local", "Sincronización"]
-    },
-    {
-      "title": { "es": "Herramientas", "en": "Tooling" },
-      "items": ["Git", "GitHub", "Docker", "Firebase Hosting", "Postman", "VS Code"]
+      "ref": "linx",
+      "period": { "es": "Oct 2017 — Mar 2024", "en": "Oct 2017 — Mar 2024" },
+      "org": "Linx Informática",
+      "title": { "es": "Desarrollador", "en": "Developer" },
+      "desc": {
+        "es": "Desarrollo, mantenimiento y testing del sistema de gestión de la empresa, y de LinxApp, la app de toma de pedidos.",
+        "en": "Development, maintenance and testing of the company's management system, and of LinxApp, its order-taking app."
+      }
     }
   ],
-
-  "timeline": [
-    {
-      "type": "education",
-      "draft": false,
-      "period": { "es": "2023 — 2025", "en": "2023 — 2025" },
-      "title": { "es": "Técnico Superior en Programación", "en": "Higher Technician in Programming" },
-      "org": "Teclab — Instituto Técnico Superior",
-      "logo": "./assets/images/logo-teclab.png",
-      "desc": {
-        "es": "Título finalizado. Formación en algoritmos, bases de datos relacionales, programación orientada a objetos y desarrollo de aplicaciones.",
-        "en": "Completed degree. Training in algorithms, relational databases, object-oriented programming and application development."
-      }
-    },
-    {
-      "type": "education",
-      "draft": false,
-      "period": { "es": "2014 — En curso", "en": "2014 — In progress" },
-      "title": { "es": "Ingeniería en Sistemas de Información", "en": "Information Systems Engineering" },
-      "org": "Universidad Tecnológica Nacional (UTN)",
-      "logo": "./assets/images/logo-utn.png",
-      "desc": {
-        "es": "Cursada en curso, con foco en arquitectura de sistemas, análisis y diseño de software.",
-        "en": "Ongoing, focused on systems architecture, software analysis and design."
-      }
-    },
-    {
-      "type": "work",
-      "draft": true,
-      "period": { "es": "2024 — Actualidad", "en": "2024 — Present" },
-      "title": { "es": "PUESTO — completar", "en": "ROLE — to complete" },
-      "org": "Empresa",
-      "logo": "",
-      "desc": {
-        "es": "Describí acá qué construiste y con qué impacto. Poné \"draft\": false para que esta entrada aparezca en el sitio.",
-        "en": "Describe here what you built and its impact. Set \"draft\": false for this entry to show up on the site."
-      }
-    }
-  ]
+  "education": [
+    { "period": "2023 — 2025", "title": { "es": "Técnico Superior en Programación", "en": "Higher Technician in Programming" }, "org": "Teclab Instituto Técnico Superior", "note": { "es": "Título finalizado", "en": "Completed degree" } },
+    { "period": "2014 — 2020", "title": { "es": "Ingeniería en Sistemas de Información", "en": "Information Systems Engineering" }, "org": "Universidad Tecnológica Nacional", "note": { "es": "Cursado hasta 3.er año", "en": "Completed up to 3rd year" } }
+  ],
+  "languages": { "es": "Español nativo · Inglés avanzado", "en": "Native Spanish · Advanced English" }
 }
