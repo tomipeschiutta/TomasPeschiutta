@@ -162,11 +162,12 @@
         "en": ["Two-way integration with the management system through a REST API.", "Customer balance and transactions available from the phone.", "Menu configurable per client, without rebuilding the app."]
       },
       "cv": {
-        "es": "Toma de pedidos integrada al sistema de gestión vía API REST. Publicada en Google Play.",
-        "en": "Order taking integrated with the management system via REST API. Published on Google Play."
+        "es": "Toma de pedidos integrada al sistema de gestión vía API REST. Publicada en Google Play y App Store.",
+        "en": "Order taking integrated with the management system via REST API. Published on Google Play and the App Store."
       },
       "stack": ["Flutter", "Firebase", "Express", "API REST"],
-      "links": [{ "url": "https://play.google.com/store/apps/details?id=com.gestion.linxapp", "label": "Google Play" }],
+      "links": [{ "url": "https://play.google.com/store/apps/details?id=com.gestion.linxapp", "label": "Google Play" },
+        { "url": "https://apps.apple.com/ar/app/linxgestion-pedidos/id6741000775", "label": "App Store" }],
       "gallery": [
         { "src": "./assets/img/linx-articulos.webp", "title": { "es": "Artículos", "en": "Items" }, "desc": { "es": "Stock y precio sincronizados con el sistema de gestión.", "en": "Stock and price synced with the management system." } },
         { "src": "./assets/img/linx-pedido.webp", "title": { "es": "Detalle del pedido", "en": "Order detail" }, "desc": { "es": "Pedido cerrado, listo para exportar a PDF.", "en": "Closed order, ready to export as PDF." } }
@@ -186,11 +187,12 @@
         "en": ["Local SQLite database as the source of truth in the field.", "Modules per production stage according to role.", "Excel export and herd statistics."]
       },
       "cv": {
-        "es": "Trazabilidad ganadera con base local y sincronización. Publicada en Google Play.",
-        "en": "Livestock traceability with local storage and sync. Published on Google Play."
+        "es": "Trazabilidad ganadera con base local y sincronización. Publicada en Google Play y App Store.",
+        "en": "Livestock traceability with local storage and sync. Published on Google Play and the App Store."
       },
       "stack": ["Flutter", "SQLite", "Firebase", "Excel"],
-      "links": [{ "url": "https://play.google.com/store/apps/details?id=com.grupolmr.ganaderia", "label": "Google Play" }],
+      "links": [{ "url": "https://play.google.com/store/apps/details?id=com.grupolmr.ganaderia", "label": "Google Play" },
+        { "url": "https://apps.apple.com/ar/app/grupolmr-ganaderia/id6737910422", "label": "App Store" }],
       "gallery": [
         { "src": "./assets/img/ganaderia-cria.webp", "title": { "es": "Módulo de cría", "en": "Breeding module" }, "desc": { "es": "Total de animales y accesos a nacimientos, sanidad y movimientos.", "en": "Animal total and shortcuts to births, health and movements." } },
         { "src": "./assets/img/ganaderia-modulos.webp", "title": { "es": "Módulos", "en": "Modules" }, "desc": { "es": "Cría, recría y feedlot, habilitados según el rol.", "en": "Breeding, rearing and feedlot, enabled by role." } },
@@ -212,11 +214,12 @@
         "en": ["Request states with notifications on every change.", "Separate views for requester, approver and purchasing.", "PDF documents generated from approved items."]
       },
       "cv": {
-        "es": "Circuito de solicitud, aprobación y compra con notificaciones. Publicada en Google Play.",
-        "en": "Request, approval and purchasing flow with notifications. Published on Google Play."
+        "es": "Circuito de solicitud, aprobación y compra con notificaciones. Publicada en Google Play y App Store.",
+        "en": "Request, approval and purchasing flow with notifications. Published on Google Play and the App Store."
       },
       "stack": ["Flutter", "Firebase Auth", "Firestore", "PDF"],
-      "links": [{ "url": "https://play.google.com/store/apps/details?id=com.grupolmr.compras", "label": "Google Play" }],
+      "links": [{ "url": "https://play.google.com/store/apps/details?id=com.grupolmr.compras", "label": "Google Play" },
+        { "url": "https://apps.apple.com/ar/app/grupolmr-compras/id6737987637", "label": "App Store" }],
       "gallery": [
         { "src": "./assets/img/compras-modulo.webp", "title": { "es": "Módulo de compras", "en": "Purchasing module" }, "desc": { "es": "Compras en curso con los ítems recibidos de cada una.", "en": "Ongoing purchases with the items received for each." } },
         { "src": "./assets/img/compras-solicitar.webp", "title": { "es": "Solicitudes", "en": "Requests" }, "desc": { "es": "Pedidos separados por estado.", "en": "Requests split by status." } }
