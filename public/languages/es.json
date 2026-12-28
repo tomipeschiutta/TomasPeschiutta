@@ -1,24 +1,83 @@
 {
-  "meta": { "title": "Tomás Peschiutta | Desarrollador Full-Stack", "description": "Desarrollador full-stack. Construyo sistemas completos: base de datos, API, web y apps publicadas en Google Play y App Store." },
-  "a11y": { "skip": "Ir al contenido", "theme": "Cambiar tema", "close": "Cerrar", "prev": "Anterior", "next": "Siguiente" },
-  "nav": { "projects": "proyectos", "experience": "experiencia", "stack": "stack", "about": "sobre mí", "contact": "contacto" },
+  "meta": {
+    "title": "Tomás Peschiutta | Desarrollador Full-Stack",
+    "description": "Desarrollador full-stack. Construyo sistemas completos: base de datos, API, web y apps publicadas en Google Play y App Store."
+  },
+  "a11y": {
+    "skip": "Ir al contenido",
+    "theme": "Cambiar tema",
+    "close": "Cerrar",
+    "prev": "Anterior",
+    "next": "Siguiente"
+  },
+  "nav": {
+    "projects": "proyectos",
+    "experience": "experiencia",
+    "stack": "stack",
+    "about": "sobre mí",
+    "contact": "contacto",
+    "cv": "currículum"
+  },
   "hero": {
     "role": "Desarrollador full-stack",
     "lead": "Construyo sistemas completos: la base de datos, la API, la web y la app que termina en el teléfono de la gente.",
-    "ctaProjects": "Ver proyectos", "ctaCv": "Descargar CV"
+    "ctaProjects": "Ver proyectos",
+    "ctaCv": "Descargar CV"
   },
-  "facts": { "apps": "apps publicadas en tiendas", "years": "años desarrollando", "modules": "módulos en el sistema Fantini" },
+  "facts": {
+    "apps": "apps publicadas en tiendas",
+    "years": "años desarrollando",
+    "modules": "módulos en el sistema Fantini"
+  },
   "term": {
     "label": "Escribí un comando",
     "whoami": "Tomás Peschiutta, Jesús María, Córdoba.\nDesarrollo el sistema de Fantini Ladrillos\ny mis propios productos.",
-    "opening": "abriendo…", "cv": "descargando el CV…", "which": "¿Cuál? Elegí uno:",
-    "unknown": "no existe. Probá con help", "sudo": "buen intento.",
-    "help": { "whoami": "quién soy", "ls": "lista de proyectos", "open": "abre un proyecto: open cuentik", "stack": "con qué trabajo", "cv": "descarga mi CV", "contact": "cómo escribirme", "lang": "switch to English", "theme": "claro u oscuro", "clear": "limpia la pantalla" }
+    "opening": "abriendo…",
+    "cv": "descargando el CV…",
+    "which": "¿Cuál? Elegí uno:",
+    "unknown": "no existe. Probá con help",
+    "sudo": "buen intento.",
+    "help": {
+      "whoami": "quién soy",
+      "ls": "lista de proyectos",
+      "open": "abre un proyecto: open cuentik",
+      "stack": "con qué trabajo",
+      "cv": "descarga mi CV",
+      "contact": "cómo escribirme",
+      "lang": "switch to English",
+      "theme": "claro u oscuro",
+      "clear": "limpia la pantalla"
+    }
   },
-  "projects": { "title": "Proyectos", "desc": "Productos propios y sistemas para empresas, todos en funcionamiento.", "more": "También en funcionamiento", "view": "Ver detalle" },
-  "diagram": { "alt": "Módulos conectados a un portal central, que usa PostgreSQL y se integra con WhatsApp y el ERP anterior", "portal": "Portal único", "erp": "ERP anterior", "modules": ["RRHH", "Comercial", "Compras", "Producción", "Finanzas", "Cobranzas", "Pañol", "Reportes"] },
-  "experience": { "title": "Experiencia", "education": "Formación" },
-  "stack": { "title": "Stack", "desc": "Con qué trabajo, de la base de datos a la tienda de apps." },
+  "projects": {
+    "title": "Proyectos",
+    "desc": "Productos propios y sistemas para empresas, todos en funcionamiento.",
+    "more": "También en funcionamiento",
+    "view": "Ver detalle"
+  },
+  "diagram": {
+    "alt": "Módulos conectados a un portal central, que usa PostgreSQL y se integra con WhatsApp y el ERP anterior",
+    "portal": "Portal único",
+    "erp": "ERP anterior",
+    "modules": [
+      "RRHH",
+      "Comercial",
+      "Compras",
+      "Producción",
+      "Finanzas",
+      "Cobranzas",
+      "Pañol",
+      "Reportes"
+    ]
+  },
+  "experience": {
+    "title": "Experiencia",
+    "education": "Formación"
+  },
+  "stack": {
+    "title": "Stack",
+    "desc": "Con qué trabajo"
+  },
   "about": {
     "title": "Sobre mí",
     "p1": "Soy técnico superior en programación y desarrollo software desde 2017. Empecé manteniendo un sistema de gestión y hoy me ocupo del producto entero: entender cómo trabaja la gente, modelar los datos, programar y dejarlo andando.",
@@ -26,11 +85,57 @@
     "p3": "Vivo en Jesús María, Córdoba. Además de mi trabajo en Fantini Ladrillos, desarrollo y mantengo mis propias apps."
   },
   "contact": {
-    "title": "Contacto", "desc": "¿Tenés un proyecto o una búsqueda abierta? Escribime.",
-    "fName": "Nombre", "fEmail": "Email", "fSubject": "Asunto", "fMessage": "Mensaje",
-    "send": "Escribir el correo", "sending": "Enviando…", "sent": "Mensaje enviado. Te respondo a la brevedad.",
+    "title": "Contacto",
+    "desc": "¿Tenés un proyecto o una búsqueda abierta? Escribime.",
+    "fName": "Nombre",
+    "fEmail": "Email",
+    "fSubject": "Asunto",
+    "fMessage": "Mensaje",
+    "send": "Escribir el correo",
+    "sending": "Enviando…",
+    "sent": "Mensaje enviado. Te respondo a la brevedad.",
     "mailFallback": "Se abrió tu programa de correo con el mensaje listo. Si no pasó nada, escribime a tomipeschiutta@gmail.com.",
     "error": "No se pudo enviar. Escribime a tomipeschiutta@gmail.com.",
-    "errRequired": "Completá este campo.", "errEmail": "Revisá el email: falta algo.", "errShort": "Contame un poco más (mínimo 10 caracteres)."
+    "errRequired": "Completá este campo.",
+    "errEmail": "Revisá el email: falta algo.",
+    "errShort": "Contame un poco más (mínimo 10 caracteres)."
+  },
+  "cv": {
+    "title": "Currículum",
+    "download": "Descargar en PDF",
+    "languages": "Idiomas"
+  },
+  "badge": {
+    "flip": "Dar vuelta la credencial",
+    "rows": [
+      [
+        "hoy",
+        "Fantini Ladrillos"
+      ],
+      [
+        "tambien",
+        "mis propias apps"
+      ],
+      [
+        "desde",
+        2017
+      ],
+      [
+        "publicadas",
+        5
+      ],
+      [
+        "idiomas",
+        [
+          "español",
+          "inglés"
+        ]
+      ],
+      [
+        "sin_senal",
+        true
+      ]
+    ],
+    "hint": "tocala o arrastrala"
   }
 }

@@ -20,7 +20,7 @@ const commands = {
     ls: () => listProjects().map((p) => row(cmdButton(p.id, `open ${p.id}`), pick(p.context))),
     open: (id) => (openProject(id) ? t('term.opening') : [t('term.which'), ...commands.ls()]),
     stack: () => getStack().map((g) => row(pick(g.title), g.items.join(', '))),
-    cv: () => { $('cv').click(); return t('term.cv'); },
+    cv: () => { $('cv-link').click(); return t('term.cv'); },
     contact: () => { goTo('contacto'); return 'tomipeschiutta@gmail.com'; },
     projects: () => { goTo('proyectos'); return t('term.opening'); },
     lang: () => { actions.lang(); },
@@ -89,6 +89,8 @@ export function initTerminal(handlers) {
     input.addEventListener('focus', () => { mode.textContent = 'INSERT'; mode.classList.add('is-insert'); });
     input.addEventListener('blur', () => { mode.textContent = 'NORMAL'; mode.classList.remove('is-insert'); });
     renderKeys();
-    intro();
+    // Se presenta recién cuando se la ve.
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); intro(); } }, { threshold: 0.35 });
+    seen.observe($('term'));
     onLangChange(() => { touched = true; commands.clear(); print('whoami', commands.whoami()); print('ls', commands.ls()); });
 }

@@ -21,7 +21,7 @@ function syncLang() {
     $('lang').textContent = es ? 'EN' : 'ES';
     $('lang').setAttribute('aria-label', es ? 'Switch to English' : 'Cambiar a español');
     $('st-lang').textContent = es ? 'es-AR' : 'en-US';
-    $('cv').href = `./cv/Tomas-Peschiutta-CV-${getLang()}.pdf`;
+    document.querySelectorAll('[data-cv]').forEach((a) => { a.href = `./cv/Tomas-Peschiutta-CV-${getLang()}.pdf`; });
 }
 
 function initScroll() {

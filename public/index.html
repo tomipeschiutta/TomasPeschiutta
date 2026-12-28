@@ -44,10 +44,9 @@
     <header class="bar">
         <a class="bar__brand" href="#inicio" aria-label="Tomás Peschiutta"><span aria-hidden="true">~/</span>tomas</a>
         <nav class="tabs" id="tabs" aria-label="Principal">
-            <a href="#proyectos" data-i18n="nav.projects">proyectos</a>
-            <a href="#experiencia" data-i18n="nav.experience">experiencia</a>
-            <a href="#stack" data-i18n="nav.stack">stack</a>
             <a href="#sobre-mi" data-i18n="nav.about">sobre mí</a>
+            <a href="#cv" data-i18n="nav.cv">currículum</a>
+            <a href="#proyectos" data-i18n="nav.projects">proyectos</a>
             <a href="#contacto" data-i18n="nav.contact">contacto</a>
         </nav>
         <div class="bar__tools">
@@ -68,10 +67,39 @@
                     <p class="hero__lead" data-i18n="hero.lead">Construyo sistemas completos: la base de datos, la API, la web y la app que termina en el teléfono de la gente.</p>
                     <div class="actions">
                         <a class="btn btn--main" href="#proyectos" data-i18n="hero.ctaProjects">Ver proyectos</a>
-                        <a class="btn" id="cv" href="./cv/Tomas-Peschiutta-CV-es.pdf" download data-i18n="hero.ctaCv">Descargar CV</a>
+                        <a class="btn" id="cv-link" data-cv href="./cv/Tomas-Peschiutta-CV-es.pdf" download data-i18n="hero.ctaCv">Descargar CV</a>
                     </div>
                 </div>
 
+                <div class="badge" id="badge">
+                    <span class="badge__strap" aria-hidden="true"></span><span class="badge__clip" aria-hidden="true"></span>
+                    <button type="button" class="badge__card" id="badge-card" aria-pressed="false" aria-label="Dar vuelta la credencial" data-i18n-attr="aria-label:badge.flip">
+                        <span class="badge__in">
+                            <span class="badge__face">
+                                <img src="./assets/img/tomas.webp" alt="Tomás Peschiutta" width="640" height="853" fetchpriority="high" draggable="false">
+                                <span class="badge__id"><strong>Tomás Peschiutta</strong><span data-i18n="hero.role">Desarrollador full-stack</span><span>Jesús María, Córdoba</span></span>
+                            </span>
+                            <span class="badge__face badge__back" id="badge-back"></span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <dl class="wrap facts">
+                <div><dt data-i18n="facts.apps">apps publicadas en tiendas</dt><dd data-count="5">5</dd></div>
+                <div><dt data-i18n="facts.years">años desarrollando</dt><dd data-count="9">9</dd></div>
+                <div><dt data-i18n="facts.modules">módulos en el sistema Fantini</dt><dd data-count="20" data-suffix="+">20+</dd></div>
+            </dl>
+        </section>
+
+        <section class="section section--alt" id="sobre-mi" data-name="sobre-mi">
+            <div class="wrap about">
+                <div class="reveal">
+                    <h2 data-i18n="about.title">Sobre mí</h2>
+                    <p class="about__first" data-i18n="about.p1"></p>
+                    <p data-i18n="about.p2"></p>
+                    <p data-i18n="about.p3"></p>
+                </div>
                 <div class="term" id="term">
                     <div class="term__head"><span class="term__title">tomas@portfolio</span></div>
                     <div class="term__body" id="term-body">
@@ -84,50 +112,33 @@
                     <div class="term__keys" id="term-keys"></div>
                 </div>
             </div>
-
-            <dl class="wrap facts">
-                <div><dt data-i18n="facts.apps">apps publicadas en tiendas</dt><dd data-count="5">5</dd></div>
-                <div><dt data-i18n="facts.years">años desarrollando</dt><dd data-count="9">9</dd></div>
-                <div><dt data-i18n="facts.modules">módulos en el sistema Fantini</dt><dd data-count="20" data-suffix="+">20+</dd></div>
-            </dl>
         </section>
 
-        <section class="section" id="proyectos" data-name="proyectos">
+        <section class="section" id="cv" data-name="cv">
+            <div class="wrap">
+                <div class="paper reveal">
+                    <div class="paper__head">
+                        <h2 data-i18n="cv.title">Currículum</h2>
+                        <a class="btn btn--main" data-cv href="./cv/Tomas-Peschiutta-CV-es.pdf" download data-i18n="cv.download">Descargar en PDF</a>
+                    </div>
+                    <div class="paper__cols">
+                        <div><h3 data-i18n="experience.title">Experiencia</h3><ol class="log" id="log"></ol></div>
+                        <div><h3 data-i18n="experience.education">Formación</h3><ul class="edu" id="edu"></ul>
+                            <h3 data-i18n="cv.languages">Idiomas</h3><p id="langs"></p></div>
+                    </div>
+                </div>
+                <h3 class="more reveal" data-i18n="stack.desc">Con qué trabajo</h3>
+                <div class="code reveal" id="code"></div>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="proyectos" data-name="proyectos">
             <div class="wrap">
                 <h2 class="reveal" data-i18n="projects.title">Proyectos</h2>
                 <p class="section__lead reveal" data-i18n="projects.desc">Todo lo que ves acá está en uso.</p>
                 <div id="featured"></div>
                 <h3 class="more reveal" data-i18n="projects.more">También en funcionamiento</h3>
                 <div class="cards" id="cards"></div>
-            </div>
-        </section>
-
-        <section class="section section--alt" id="experiencia" data-name="experiencia">
-            <div class="wrap">
-                <h2 class="reveal" data-i18n="experience.title">Experiencia</h2>
-                <ol class="log" id="log"></ol>
-                <h3 class="more reveal" data-i18n="experience.education">Formación</h3>
-                <ul class="edu" id="edu"></ul>
-            </div>
-        </section>
-
-        <section class="section" id="stack" data-name="stack">
-            <div class="wrap">
-                <h2 class="reveal" data-i18n="stack.title">Stack</h2>
-                <p class="section__lead reveal" data-i18n="stack.desc">Lo que uso en los proyectos de arriba.</p>
-                <div class="code reveal" id="code"></div>
-            </div>
-        </section>
-
-        <section class="section section--alt" id="sobre-mi" data-name="sobre-mi">
-            <div class="wrap about">
-                <img class="about__photo reveal" src="./assets/img/tomas.webp" alt="Tomás Peschiutta" width="640" height="853" loading="lazy">
-                <div class="reveal">
-                    <h2 data-i18n="about.title">Sobre mí</h2>
-                    <p data-i18n="about.p1"></p>
-                    <p data-i18n="about.p2"></p>
-                    <p data-i18n="about.p3"></p>
-                </div>
             </div>
         </section>
 

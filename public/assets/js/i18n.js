@@ -19,7 +19,8 @@ let current = DEFAULT_LANG;
 
 /** Idioma inicial: el guardado, si no el del navegador, si no español. */
 function detectLang() {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch { /* almacenamiento bloqueado */ }
     if (SUPPORTED.includes(saved)) return saved;
     const nav = (navigator.language || DEFAULT_LANG).slice(0, 2).toLowerCase();
     return SUPPORTED.includes(nav) ? nav : DEFAULT_LANG;
@@ -76,7 +77,7 @@ export async function setLang(lang) {
     if (!SUPPORTED.includes(lang)) return;
     await loadDictionary(lang);
     current = lang;
-    localStorage.setItem(STORAGE_KEY, lang);
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* almacenamiento bloqueado */ }
     applyTranslations();
     listeners.forEach((fn) => fn(lang));
 }

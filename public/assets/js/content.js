@@ -13,6 +13,7 @@ function render() {
 
     document.getElementById('edu').replaceChildren(...data.education.map((e) =>
         h('li', { class: 'reveal' }, h('span', { class: 'log__when' }, e.period), h('strong', {}, pick(e.title)), `${e.org}. ${pick(e.note)}.`)));
+    document.getElementById('langs').textContent = pick(data.languages);
 
     const sp = (c, text) => h('span', { class: c }, text);
     document.getElementById('code').replaceChildren(

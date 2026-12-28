@@ -1,24 +1,83 @@
 {
-  "meta": { "title": "Tomás Peschiutta | Full-Stack Developer", "description": "Full-stack developer. I build complete systems: database, API, web and apps published on Google Play and the App Store." },
-  "a11y": { "skip": "Skip to content", "theme": "Change theme", "close": "Close", "prev": "Previous", "next": "Next" },
-  "nav": { "projects": "projects", "experience": "experience", "stack": "stack", "about": "about", "contact": "contact" },
+  "meta": {
+    "title": "Tomás Peschiutta | Full-Stack Developer",
+    "description": "Full-stack developer. I build complete systems: database, API, web and apps published on Google Play and the App Store."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "theme": "Change theme",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "nav": {
+    "projects": "projects",
+    "experience": "experience",
+    "stack": "stack",
+    "about": "about",
+    "contact": "contact",
+    "cv": "résumé"
+  },
   "hero": {
     "role": "Full-stack developer",
     "lead": "I build complete systems: the database, the API, the website and the app that ends up on people's phones.",
-    "ctaProjects": "See projects", "ctaCv": "Download résumé"
+    "ctaProjects": "See projects",
+    "ctaCv": "Download résumé"
   },
-  "facts": { "apps": "apps published in stores", "years": "years developing", "modules": "modules in the Fantini system" },
+  "facts": {
+    "apps": "apps published in stores",
+    "years": "years developing",
+    "modules": "modules in the Fantini system"
+  },
   "term": {
     "label": "Type a command",
     "whoami": "Tomás Peschiutta, Jesús María, Argentina.\nI build the Fantini Ladrillos system\nand my own products.",
-    "opening": "opening…", "cv": "downloading résumé…", "which": "Which one? Pick:",
-    "unknown": "not found. Try help", "sudo": "nice try.",
-    "help": { "whoami": "who I am", "ls": "list projects", "open": "open a project: open cuentik", "stack": "what I work with", "cv": "download my résumé", "contact": "how to reach me", "lang": "cambiar a español", "theme": "light or dark", "clear": "clear the screen" }
+    "opening": "opening…",
+    "cv": "downloading résumé…",
+    "which": "Which one? Pick:",
+    "unknown": "not found. Try help",
+    "sudo": "nice try.",
+    "help": {
+      "whoami": "who I am",
+      "ls": "list projects",
+      "open": "open a project: open cuentik",
+      "stack": "what I work with",
+      "cv": "download my résumé",
+      "contact": "how to reach me",
+      "lang": "cambiar a español",
+      "theme": "light or dark",
+      "clear": "clear the screen"
+    }
   },
-  "projects": { "title": "Projects", "desc": "My own products and systems for companies, all of them running.", "more": "Also up and running", "view": "See details" },
-  "diagram": { "alt": "Modules connected to a central portal, which uses PostgreSQL and integrates with WhatsApp and the previous ERP", "portal": "Single portal", "erp": "Legacy ERP", "modules": ["HR", "Sales", "Purchasing", "Production", "Finance", "Collections", "Tool room", "Reporting"] },
-  "experience": { "title": "Experience", "education": "Education" },
-  "stack": { "title": "Stack", "desc": "What I work with, from the database to the app store." },
+  "projects": {
+    "title": "Projects",
+    "desc": "My own products and systems for companies, all of them running.",
+    "more": "Also up and running",
+    "view": "See details"
+  },
+  "diagram": {
+    "alt": "Modules connected to a central portal, which uses PostgreSQL and integrates with WhatsApp and the previous ERP",
+    "portal": "Single portal",
+    "erp": "Legacy ERP",
+    "modules": [
+      "HR",
+      "Sales",
+      "Purchasing",
+      "Production",
+      "Finance",
+      "Collections",
+      "Tool room",
+      "Reporting"
+    ]
+  },
+  "experience": {
+    "title": "Experience",
+    "education": "Education"
+  },
+  "stack": {
+    "title": "Stack",
+    "desc": "What I work with"
+  },
   "about": {
     "title": "About me",
     "p1": "I hold a higher technician degree in programming and have been building software since 2017. I started out maintaining a management system; today I take care of the whole product: understanding how people work, modeling the data, writing the code and keeping it running.",
@@ -26,11 +85,57 @@
     "p3": "I live in Jesús María, Córdoba, Argentina. Besides my job at Fantini Ladrillos, I develop and maintain my own apps."
   },
   "contact": {
-    "title": "Contact", "desc": "Have a project or an open position? Write to me.",
-    "fName": "Name", "fEmail": "Email", "fSubject": "Subject", "fMessage": "Message",
-    "send": "Write the email", "sending": "Sending…", "sent": "Message sent. I'll get back to you soon.",
+    "title": "Contact",
+    "desc": "Have a project or an open position? Write to me.",
+    "fName": "Name",
+    "fEmail": "Email",
+    "fSubject": "Subject",
+    "fMessage": "Message",
+    "send": "Write the email",
+    "sending": "Sending…",
+    "sent": "Message sent. I'll get back to you soon.",
     "mailFallback": "Your email program opened with the message ready. If nothing happened, write to tomipeschiutta@gmail.com.",
     "error": "Could not send. Write to tomipeschiutta@gmail.com.",
-    "errRequired": "Fill in this field.", "errEmail": "Check the email: something is missing.", "errShort": "Tell me a bit more (at least 10 characters)."
+    "errRequired": "Fill in this field.",
+    "errEmail": "Check the email: something is missing.",
+    "errShort": "Tell me a bit more (at least 10 characters)."
+  },
+  "cv": {
+    "title": "Résumé",
+    "download": "Download PDF",
+    "languages": "Languages"
+  },
+  "badge": {
+    "flip": "Flip the badge",
+    "rows": [
+      [
+        "now",
+        "Fantini Ladrillos"
+      ],
+      [
+        "also",
+        "my own apps"
+      ],
+      [
+        "since",
+        2017
+      ],
+      [
+        "published",
+        5
+      ],
+      [
+        "languages",
+        [
+          "Spanish",
+          "English"
+        ]
+      ],
+      [
+        "offline",
+        true
+      ]
+    ],
+    "hint": "tap it or drag it"
   }
 }
